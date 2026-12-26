@@ -29,6 +29,8 @@ const start = require('./browser'), path = require('path'), url = require('url')
   const j = await p.evaluate(() => ({ allt: judge(1, 0, .5, 0).height, slarv: judge(.8, .15, .05, 0).height, snett: judge(1, .35, .5, 0), kort: judge(.5, 0, .5, 3), svit: [1, 2, 3].map(n => judge(1, 0, .5, n - 1).height), nästan: judge(1, 0, .57, 5).streak }));
   ok(j.allt === 6, 'perfekt skott: ' + j.allt); ok(j.slarv > .5 && j.slarv < 2, 'slarvigt skott: ' + j.slarv);
   ok(!j.snett.perfect && j.snett.height < 4.5 && !j.kort.streak && !j.nästan, 'sviten bryts inte'); ok(j.svit[0] < j.svit[1] && j.svit[1] < j.svit[2], 'svit: ' + j.svit);
+  const n = await p.evaluate(() => [0, .1, .45, .55, 1, 2].map(k => needle(k * SHOT.sweep)));
+  ok(n[0] < .001 && n[4] > .999 && n[5] < .001 && (n[3] - n[2]) > 5 * (n[1] - n[0]), 'pilen svänger inte som en pendel: ' + n);
   // Hela skott med riktig mus: dra, vänta på mitten, släpp, flyg, landa, ladda om
   const skott = async (dx, dy, mitt) => {
     await p.evaluate(() => { window.FAST = 1; mode == 'land' && toSling() });

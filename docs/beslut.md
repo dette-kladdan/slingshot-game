@@ -2,6 +2,7 @@
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, pilen:** ägaren provade version 4. Det kändes ganska bra men var för lätt. Pilen svänger nu som en pendel: den bromsar in på sidorna och går snabbt förbi mitten.
 - **27 dec 2026, skottet (steg 1):** ägaren valde
   - **Släppet:** mätare med pil, som i förra spelet. Man släpper när pilen är i mitten.
   - **Draget:** längre drag ger mer kraft. Inget darr.
@@ -12,9 +13,9 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 4 är steg 1, bara skottet: dra, sikta, släpp, höjden, rekordet och sviten. Uppdateringsknappen är provad av ägaren på telefonen och fungerar.
+Version 5 är steg 1, bara skottet: dra, sikta, släpp, höjden, rekordet och sviten. Uppdateringsknappen är provad av ägaren på telefonen och fungerar.
 
-Siffrorna är ett första förslag och ligger samlade i `SHOT` i `app/js/shot.js`: höjden är 6 m gånger drag, sikte och tajming. Sviten ger +6 % per skott utan tak. Perfekt är minst 95 % drag, högst 5 grader snett och pilen i det gröna fältet (cirka 80 ms).
+Siffrorna är ett första förslag och ligger samlade i `SHOT` i `app/js/shot.js`: höjden är 6 m gånger drag, sikte och tajming. Sviten ger +6 % per skott utan tak. Perfekt är minst 95 % drag, högst 5 grader snett och pilen i det gröna fältet (cirka 50 ms).
 
 **Väntar på ägarens tumme:** är det kul att skjuta tjugo gånger i rad, bara för att slå sitt rekord? Bygg inget mer förrän svaret är ja. Ballongerna på himlen är bara dekoration.
 

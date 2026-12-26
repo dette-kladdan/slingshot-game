@@ -4,15 +4,15 @@ const SHOT = {
   maxPull: 2.2,     // hur långt bandet går att dra, i enheter
   drag: .5,         // hur mycket bollen följer fingret
   sweep: .8,        // sekunder för pilen från kant till kant
-  perfect: .1,      // hur långt från mitten som räknas som perfekt (0 till 1). Med .1 är fönstret cirka 80 ms
+  perfect: .1,      // hur långt från mitten som räknas som perfekt (0 till 1). Med .1 är fönstret cirka 50 ms
   worst: .3,        // det sämsta släppet ger så här stor del av höjden
   fullPull: .95, straight: 5, // så mycket drag och högst så många grader snett får ett perfekt skott ha
   streak: .06,      // så mycket extra höjd per perfekt skott i rad
 };
 const deg = r => r * 180 / Math.PI;
 
-// Pilen: 0 är vänsterkanten, 1 högerkanten, .5 mitten. Den vänder i kanterna
-const needle = t => { const x = (t / SHOT.sweep) % 2; return x < 1 ? x : 2 - x };
+// Pilen: 0 är vänsterkanten, 1 högerkanten, .5 mitten. Den svänger som en pendel: bromsar in på sidorna och är snabbast i mitten
+const needle = t => .5 - .5 * Math.cos(Math.PI * t / SHOT.sweep);
 
 // Höjden är 6 meter gånger drag, sikte och tajming, plus sviten. Allt annat vore svårt att förstå efteråt
 function judge(pull, angle, n, streak) {
