@@ -14,6 +14,7 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, grunden för uppgraderingarna:** det roligaste i förra spelet var att långsamt uppgradera slangbellan och allt annat och komma högre och högre varje gång. Den känslan ska vara kärnan. Man uppgraderar i små steg och kommer lite högre, men **höjden är alltid skottets kvalitet gånger uppgraderingarna**, så att man aldrig bara kan luta sig tillbaka. Vilka uppgraderingar det blir och hur man betalar är inte bestämt.
 - **27 dec 2026, svårigheten i skottet:** version 7 är lagom. Rör inte pendeln eller det gröna fältet.
 - **27 dec 2026, första saken att träffa (steg 2):** skatan har snott något av tomten. Hon svävar fram och tillbaka. En träff får bollen att studsa uppåt, så att den kan slå rekord, och prylen samlas: tomten hämtar den och en räknare visar hur många man har.
 - **27 dec 2026, gröna fältet:** pendeln var fortfarande för lätt. Fältet är nu 40 % mindre (cirka 30 ms i stället för 50). Rörelsen är oförändrad.
