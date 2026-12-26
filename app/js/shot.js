@@ -4,7 +4,7 @@ const SHOT = {
   maxPull: 2.2,     // hur långt bandet går att dra, i enheter
   drag: .5,         // hur mycket bollen följer fingret
   sweep: .8,        // sekunder för pilen från kant till kant
-  perfect: .1,      // hur långt från mitten som räknas som perfekt (0 till 1). Med .1 är fönstret cirka 50 ms
+  perfect: .06,     // hur långt från mitten som räknas som perfekt (0 till 1). Med .06 är fönstret cirka 30 ms. Under .04 kan pilen hoppa över fältet mellan två bilder
   worst: .3,        // det sämsta släppet ger så här stor del av höjden
   fullPull: .95, straight: 5, // så mycket drag och högst så många grader snett får ett perfekt skott ha
   streak: .06,      // så mycket extra höjd per perfekt skott i rad
