@@ -36,6 +36,11 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/js/draw.js` | Canvasen, kameran och rithjälparna `E` `Q` `B` `L` `at` |
 | `app/js/world.js` | Himlen, molnen, bergen, kullarna och skogen |
 | `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, skatan |
+| `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
+| `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
+| `app/js/meter.js` | Siktmätaren och siktprickarna |
+| `app/js/hud.js` | Höjden, rekordlinjen, resultatet och texterna |
+| `app/js/sound.js` | Ljuden och vibrationen |
 | `app/js/save.js` | Sparfilen `S`, med eget versionsnummer och `upgrade()` för gamla sparfiler |
 | `app/js/settings.js` | Inställningarna och versionskollen |
 | `app/js/main.js` | Spelloopen med fast tidssteg |

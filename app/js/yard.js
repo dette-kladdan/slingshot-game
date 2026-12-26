@@ -80,14 +80,17 @@ function paperBall() {
   for (const x of [-4, 4]) E(x, -1, 1.7, 2.3, '#23233f');
 }
 function sling() {
-  const y = -REST * PX, wood = '#7a4a2b';
-  L('#a8261f', 4, [20, -60], [7, y + 4]);
+  // Bandet följer fingret, och dallrar tomt efter skottet
+  const held = mode == 'ready' || mode == 'snap', wob = calm ? 0 : Math.sin(wobble * 34) * wobble * .7;
+  const bx = (mode == 'snap' ? P.x : pull.x) * PX, by = -(mode == 'snap' ? P.y : REST + pull.y + (held ? 0 : wob)) * PX, wood = '#7a4a2b';
+  L('#a8261f', 4, [20, -60], [bx + 7, by + 4]);
   L(wood, 10, [0, -30], [21, -62]); L(wood, 13, [0, 14], [0, -28], [-21, -62]);
   L('#a86f42', 4, [-3, 10], [-3, -27], [-22, -58]); L(wood, 9, [0, -28], [8, -42]);
   Q('#57a35a', [5, -22], [17, -29], [14, -19]);
-  c.save(); c.translate(0, y - 6); paperBall(); c.restore();
-  L('#e8473d', 4, [-20, -60], [-7, y + 4]); L('#5a3322', 7, [-7, y + 6], [7, y + 6]);
+  if (held) { c.save(); c.translate(bx, by - 6); paperBall(); c.restore() }
+  L('#e8473d', 4, [-20, -60], [bx - 7, by + 4]); L('#5a3322', 7, [bx - 7, by + 6], [bx + 7, by + 6]);
 }
+function flyingBall() { if (mode == 'fly' || mode == 'land') at(P.x, P.y, paperBall, P.a) }
 
 // Skatan flyger förbi då och då, i lite olika höjd varje gång
 function magpie() {

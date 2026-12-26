@@ -2,11 +2,18 @@
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, skottet (steg 1):** ägaren valde
+  - **Släppet:** mätare med pil, som i förra spelet. Man släpper när pilen är i mitten.
+  - **Draget:** längre drag ger mer kraft. Inget darr.
+  - **Höjden:** 1 till 6 meter innan det finns uppgraderingar. Ett slarvigt skott når ungefär 1 meter, ett perfekt 6.
+  - **Svit:** med direkt. Varje perfekt skott i rad ger lite mer höjd, och ett dåligt skott bryter den.
 - **27 dec 2026:** Repot heter `slingshot-game`. Spelets riktiga namn är inte bestämt, tills vidare står det "Slingshot".
 - **27 dec 2026:** Ägaren har sagt ja till att lägga ut direkt på `main`.
 
 ## Läget
 
-Version 3 är bara ett skal: bakgården, kugghjulet och inställningarna, plus två ballonger på himlen för att prova uppdateringen. Slangbellan går inte att dra i än. Fuskmenyn är inte med, den kommer när det finns något att fuska med.
+Version 4 är steg 1, bara skottet: dra, sikta, släpp, höjden, rekordet och sviten. Uppdateringsknappen är provad av ägaren på telefonen och fungerar.
 
-Ägaren har spelet på hemskärmen, och version 2 kom av sig själv vid omstart. Nästa: ägaren provar uppdateringsknappen på telefonen (version 3). Sedan frågorna om skottet, och först därefter byggs steg 1.
+Siffrorna är ett första förslag och ligger samlade i `SHOT` i `app/js/shot.js`: höjden är 6 m gånger drag, sikte och tajming. Sviten ger +6 % per skott utan tak. Perfekt är minst 95 % drag, högst 5 grader snett och pilen i det gröna fältet (cirka 80 ms).
+
+**Väntar på ägarens tumme:** är det kul att skjuta tjugo gånger i rad, bara för att slå sitt rekord? Bygg inget mer förrän svaret är ja. Ballongerna på himlen är bara dekoration.

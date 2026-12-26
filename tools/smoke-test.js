@@ -25,6 +25,26 @@ const start = require('./browser'), path = require('path'), url = require('url')
   const p = await b.newPage(); await p.goto(adress);
   const s = await p.evaluate(() => [upgrade(null).best, upgrade({ v: 1, best: 12 }).best, upgrade({ skräp: 1 }).v, KEY]);
   ok(s[0] === 0 && s[1] === 12 && s[2] === 1 && !s[3].startsWith('snodden'), 'sparfilen: ' + s);
+  // Reglerna för skottet
+  const j = await p.evaluate(() => ({ allt: judge(1, 0, .5, 0).height, slarv: judge(.8, .15, .05, 0).height, snett: judge(1, .35, .5, 0), kort: judge(.5, 0, .5, 3), svit: [1, 2, 3].map(n => judge(1, 0, .5, n - 1).height), nästan: judge(1, 0, .57, 5).streak }));
+  ok(j.allt === 6, 'perfekt skott: ' + j.allt); ok(j.slarv > .5 && j.slarv < 2, 'slarvigt skott: ' + j.slarv);
+  ok(!j.snett.perfect && j.snett.height < 4.5 && !j.kort.streak && !j.nästan, 'sviten bryts inte'); ok(j.svit[0] < j.svit[1] && j.svit[1] < j.svit[2], 'svit: ' + j.svit);
+  // Hela skott med riktig mus: dra, vänta på mitten, släpp, flyg, landa, ladda om
+  const skott = async (dx, dy, mitt) => {
+    await p.evaluate(() => { window.FAST = 1; mode == 'land' && toSling() });
+    await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200 + dx, 300 + dy, { steps: 4 });
+    await p.evaluate(m => { for (let i = 0; i < 400 && !(charge > 0 && (Math.abs(needle(charge) - .5) < .02) == m); i++) step(STEP); draw() }, mitt);
+    await p.mouse.up();
+    return p.evaluate(() => { const start = mode; let i = 0; for (; i < 1200 && mode != 'land'; i++) { step(STEP); if (i % 9 == 0) draw() } return { start, sek: i / 60, top: P.top, mål: shot.height, perfect: shot.perfect, streak, best: S.best, sparat: JSON.parse(localStorage.getItem(KEY)).best, slut: mode } });
+  };
+  await p.evaluate(() => { S.best = 0; save() });
+  const a = await skott(0, 250, true), d = await skott(0, 250, true), e = await skott(70, 90, false);
+  ok(a.start == 'snap' && a.slut == 'land' && a.perfect && Math.abs(a.top - 6) < .05, 'första skottet: ' + JSON.stringify(a));
+  ok(a.sek < 4, 'för lång runda: ' + a.sek); ok(d.streak == 2 && d.top > a.top, 'andra skottet: ' + JSON.stringify(d));
+  ok(e.streak == 0 && e.top < a.top && Math.abs(e.top - e.mål) < .05, 'snett skott: ' + JSON.stringify(e)); ok(e.best > a.top && e.sparat == e.best, 'rekordet sparas inte: ' + JSON.stringify(e));
+  const f = await p.evaluate(() => { for (let i = 0; i < 90; i++) step(STEP); return [mode, cam] }); ok(f[0] == 'ready' && f[1] == -7, 'kommer inte tillbaka till slangbellan: ' + f);
+  await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200, 305); await p.mouse.up(); ok(await p.evaluate(() => mode) == 'ready', 'ett litet tryck skjuter');
+  await p.click('#gear'); await p.click('#set-fx'); ok(await p.evaluate(() => S.mute && JSON.parse(localStorage.getItem(KEY)).mute), 'ljudet går inte att stänga av');
   console.log(fel.length ? 'FEL: ' + fel.join('; ') : 'OK: röktestet');
   await b.close(); process.exit(fel.length ? 1 : 0);
 })().catch(e => { console.log(e); process.exit(1) });

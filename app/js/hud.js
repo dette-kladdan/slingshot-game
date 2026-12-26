@@ -1,0 +1,35 @@
+// Texterna ovanpå spelet: höjden, rekordet, sviten och hur skottet blev
+const metres = v => v.toFixed(1) + ' m';
+const pct = v => Math.round(v * 100) + '%';
+let shown = '';
+
+function height() {
+  const t = metres(mode == 'ready' ? 0 : P.top);
+  if (t != shown) $('height').textContent = shown = t;
+}
+function hud() {
+  $('best').textContent = S.best > 0 ? 'Best ' + metres(S.best) : '';
+  $('streak').hidden = streak < 1;
+  $('streak').textContent = streak < 2 ? 'Perfect shot!' : `${streak} perfect in a row  +${Math.round((streak - 1) * SHOT.streak * 100)}%`;
+  $('hint').hidden = !!shot; $('result').hidden = !shot;
+  if (shot) for (const k of ['pull', 'aim', 'timing']) { const e = $('r-' + k); e.textContent = pct(shot[k]); e.className = shot[k] >= .945 ? 'good' : shot[k] < .6 ? 'bad' : '' }
+}
+
+function drawBest() {
+  if (S.best < .3) return;
+  const y = H - (S.best + REST - cam) * PX;
+  if (y < -20 || y > H) return;
+  c.setLineDash([3, 11]); L('#ffc933', 3, [0, y], [W, y]); c.setLineDash([]);
+  B('#ffc933', W - 62, y - 13, 54, 26, 13);
+  c.fillStyle = '#23233f'; c.font = '400 15px "Lilita One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Best', W - 35, y + 1);
+}
+function drawBits() { for (const b of bits) { c.globalAlpha = 1 - b.t / b.l; at(b.x, b.y, () => E(0, 0, b.r * PX, b.r * PX, b.col)) } c.globalAlpha = 1 }
+function drawTexts() {
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  for (const t of texts) at(t.x, t.y + (calm ? 0 : t.t * 1.2), () => {
+    const z = calm ? 1 : t.t < .12 ? .5 + t.t * 5.4 : Math.max(1, 1.15 - (t.t - .12) * 1.5);
+    c.globalAlpha = Math.min(1, (1.1 - t.t) * 3); c.scale(z, z); c.font = '400 30px "Lilita One",sans-serif';
+    c.strokeStyle = '#23233f'; c.lineWidth = 7; c.strokeText(t.s, 0, 0); c.fillStyle = t.col; c.fillText(t.s, 0, 0);
+  });
+  c.globalAlpha = 1;
+}

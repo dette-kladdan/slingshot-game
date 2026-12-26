@@ -15,12 +15,15 @@ async function checkVersion() {
 }
 
 function settings(open) {
+  letGo();
   $('set').hidden = !open;
+  $('set-fx').setAttribute('aria-checked', !S.mute);
   if (open) { checkVersion(); $('set-ok').focus({ focusVisible: false }) } else $('gear').blur();
 }
 
 $('gear').onclick = () => settings(true);
 $('set-ok').onclick = () => settings(false);
+$('set-fx').onclick = () => { S.mute = !S.mute; save(); $('set-fx').setAttribute('aria-checked', !S.mute); audio(); SOUND.stretch(1) };
 $('set-up').onclick = () => { save(); location.reload() };
 $('set').onclick = e => { if (e.target == $('set')) settings(false) };
 addEventListener('keydown', e => { if (e.key == 'Escape' && !$('set').hidden) settings(false) });
