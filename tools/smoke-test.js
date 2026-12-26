@@ -50,14 +50,14 @@ const start = require('./browser'), path = require('path'), url = require('url')
   // Starka skott: rätt höjd, smäll i starten, häng i toppen, hinner med att se, och tillbaka i tid
   const u = await p.evaluate(() => [30, 100, 300].map(m => {
     setPower(m); S.best = 5; letGo(); toSling(); shoot(1, .06, .5);
-    let i = 0, upp = 0, v0 = 0, halv = 0, syns = true, z = 1;
+    let i = 0, upp = 0, v0 = 0, halv = 0, fart = {}, syns = true, z = 1;
     for (; mode != 'land' && i < 1500; i++) {
       step(STEP); if (i % 6 == 0) draw();
-      if (mode == 'fly') { v0 ||= P.vy; if (P.vy > 0 && P.strong) { upp = i / 60; if (P.top < shot.height / 2) halv = i / 60 } const y = (P.y - cam) * PX * zoom / H, x = Math.abs(P.x - camX) * PX * zoom / W; if (y < .03 || y > .9 || x > .47) syns = false; z = Math.min(z, zoom) }
+      if (mode == 'fly') { v0 ||= P.vy; for (const k of [.1, .25, .5, .75]) if (P.vy > 0 && P.strong && i / 60 >= P.T * k) fart[k] ??= Math.round(P.vy / v0 * 100); if (P.vy > 0 && P.strong) { upp = i / 60; if (P.top < shot.height / 2) halv = i / 60 } const y = (P.y - cam) * PX * zoom / H, x = Math.abs(P.x - camX) * PX * zoom / W; if (y < .03 || y > .9 || x > .47) syns = false; z = Math.min(z, zoom) }
     }
-    const r = { m, top: P.top, mål: shot.height, upp, halv, v0, sek: i / 60, syns, z, best: S.best }; i = 0; while (mode == 'land' && i++ < 400) step(STEP); r.hem = i / 60; for (i = 0; i < 240; i++) step(STEP); r.cam = [cam, camX, zoom]; return r;
+    const r = { m, top: P.top, mål: shot.height, upp, halv, v0, fart, sek: i / 60, syns, z, best: S.best }; i = 0; while (mode == 'land' && i++ < 400) step(STEP); r.hem = i / 60; for (i = 0; i < 240; i++) step(STEP); r.cam = [cam, camX, zoom]; return r;
   }));
-  for (const q of u) ok(Math.abs(q.top - q.mål) < q.mål * .01 && q.halv < q.upp * .3 && q.syns && q.sek < 10 && q.hem < 2.2 && q.best == 5 && q.cam[0] == -7 && q.cam[1] == 0 && q.cam[2] > .99, 'starkt skott: ' + JSON.stringify(q));
+  for (const q of u) ok(Math.abs(q.top - q.mål) < q.mål * .01 && q.halv < q.upp * .25 && q.syns && q.sek < 14 && q.hem < 2.2 && q.best == 5 && q.cam[0] == -7 && q.cam[1] == 0 && q.cam[2] > .99 && (q.m < 100 || q.fart[.25] < 45 && q.fart[.5] < 25 && q.fart[.5] > 5), 'starkt skott: ' + JSON.stringify(q));
   if (process.argv[2]) console.log(u);
   await p.evaluate(() => { setPower(SHOT.top); toSling() });
   // Man slipper vänta på honom: ett tryck laddar direkt

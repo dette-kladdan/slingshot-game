@@ -14,6 +14,7 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, inbromsningen:** version 9 kändes som konstant fart hela vägen upp. Inbromsningen ska vara mycket, mycket längre. Starka skott har nu luftmotstånd: hård smäll, tydlig broms och sedan en lång krypning mot toppen.
 - **27 dec 2026, raketer och svängning:** det ska finnas raketer, och man ska kunna svänga lite. Raketen, svängningen, power-ups och andra roliga grejer går att uppgradera. Men man håller aldrig inne tummen: man **duttar och tajmar** raketen, och det är så man kommer högre. Exakt hur duttandet funkar är inte bestämt. (Ersätter förslaget i nytt-spel.md att raketerna bara puttar i sidled.)
 - **27 dec 2026, betalningen:** man får betalt efter hur högt man kommer och hur mycket saker man samlar på sig under rundan. Det är så spelet ska funka.
 - **27 dec 2026, skatan är borttagen som mål:** ägaren provade version 8. Det var inte roligt att träffa henne, troligen för att hon rörde sig. Lärdom: saker att träffa eller samla ska inte flyga fram och tillbaka. Hon flyger bara förbi som dekoration nu.
@@ -34,7 +35,7 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 9: skottet och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `launch()` och `riseTime()` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 10: skottet och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
 - Uppgraderingar finns inte än. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet.
 - Vanliga skott på 6 m flyger precis som förut.

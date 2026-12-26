@@ -4,7 +4,7 @@ let zoom = 1, off = 20; // off = hur högt över skärmens nederkant bollen ligg
 
 function stepCamera(dt) {
   const fly = mode == 'fly', v = fly ? P.vy : 0;
-  zoom += (1 - .38 * P.strong * clamp((Math.abs(v) - 14) / 60, 0, 1) - zoom) * Math.min(1, dt * 5);
+  zoom += (1 - .28 * P.strong * clamp((Math.abs(v) - 14) / 60, 0, 1) - zoom) * Math.min(1, dt * 5);
   // På väg upp ligger bollen lågt och på väg ner högt, så att man alltid ser det som kommer
   const f = .5 - (v > 0 ? .2 : .14) * P.strong * clamp(v / 30, -1, 1);
   off += (H / PX / zoom * f - off) * Math.min(1, dt * 2.5);

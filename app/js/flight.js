@@ -1,10 +1,14 @@
 // Flygningen: från släppet tills bollen ligger still. mode är ready, snap (bandet slungar), fly eller land
 let mode = 'ready', streak = 0, shot = null, shake = 0, wobble = 0;
-// Svaga skott faller med GRAV. Starka skott får en egen tyngdkraft, så att de smäller iväg mycket fortare men ändå inte tar evigheter:
-// tiden upp är 1 s för 6 m, 1,7 s för 30 m, 2,5 s för 100 m och 3,6 s för 300 m
-const riseTime = h => Math.max(h, 6) <= 6 ? Math.sqrt(h / 6) : (h / 6) ** .33;
+// Känslan i starka skott. Svaga skott (under 8 m) flyger bara med vanlig tyngdkraft, GRAV
+const FLY = {
+  drag: 30,   // luftmotståndet i starten, i antal gånger tyngdkraften. Mer ger hårdare smäll, tydligare broms och längre krypning mot toppen
+  time: .53,  // hur mycket längre tid högre skott tar. Med .53 tar vägen upp 2,3 s för 30 m, 4,4 s för 100 m och 8 s för 300 m
+  fall: .55,  // så stor del av tiden upp som vägen ner tar
+};
+const riseTime = h => h <= 6 ? Math.sqrt(h / 6) : (h / 6) ** FLY.time;
 const GRAV = 12, BALL = .6, SNAP = .05;
-const P = { x: 0, y: REST, vx: 0, vy: 0, a: 0, spin: 0, top: 0, t: 0, g: 12, v0: 1, strong: 0 };
+const P = { x: 0, y: REST, vx: 0, vy: 0, a: 0, spin: 0, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0 };
 const best = () => TRIAL.on ? TRIAL.best : S.best;
 const texts = [], bits = [];
 
@@ -22,10 +26,12 @@ function shoot(len, angle, n) {
 }
 
 function launch() {
-  const h = shot.height, T = riseTime(h), g = 2 * h / T / T, vy = g * T, strong = clamp((h - 8) / 30, 0, 1);
+  const h = shot.height, T = riseTime(h), strong = clamp((h - 8) / 30, 0, 1), R = FLY.drag * strong, q = Math.sqrt(R);
+  // Tyngdkraft g och luftmotstånd drag * v², uträknade så att bollen når exakt h meter på exakt T sekunder
+  const g = R ? 2 * h * Math.atan(q) ** 2 / (T * T * Math.log(1 + R)) : 2 * h / T / T, vy = R ? g * T * q / Math.atan(q) : g * T;
   // I sidled växer avståndet mycket långsammare än höjden, annars landar ett snett starkt skott i grannkommunen
-  const vx = Math.tan(shot.angle) * vy * (Math.max(h, 6) / 6) ** -.6;
-  Object.assign(P, { x: 0, y: REST, vy, vx, g, v0: vy, strong, spin: (Math.tan(shot.angle) * 9 || .8) });
+  const wide = Math.tan(shot.angle) * 4 * Math.min(h, 6) * (Math.max(h, 6) / 6) ** .4;
+  Object.assign(P, { x: 0, y: REST, vy, vx: wide / T / (1 + lerp(1, FLY.fall, strong)), g, drag: R * g / vy / vy, jerk: 0, falling: 0, T, strong, spin: (Math.tan(shot.angle) * 9 || .8) });
   off = lerp(20, 10, strong);
   if (strong) { shake = Math.max(shake, .6 + strong); SOUND.boom(strong) }
   mode = 'fly'; wobble = 1;
@@ -51,16 +57,21 @@ function stepFlight(dt) {
     const k = Math.min(1, P.t / SNAP); P.x = shot.fromX * (1 - k); P.y = REST + shot.fromY * (1 - k);
     if (k == 1) launch();
   } else if (mode == 'fly') {
-    // Nära toppen går tiden långsammare för bollen, så att den hänger. På väg ner drar det lite hårdare. Svaga skott påverkas inte
-    const d = dt * (1 - .5 * P.strong * (1 - clamp(Math.abs(P.vy) / P.v0 / .3, 0, 1))), g = P.g * (P.vy < 0 ? 1 + .8 * P.strong : 1);
-    // Halva farten före och halva efter ger exakt rätt höjd oavsett tidssteg
-    P.vy -= g * d / 2; P.x += P.vx * d; P.y += P.vy * d; P.vy -= g * d / 2; P.a += P.spin * dt;
+    // Luftmotståndet bromsar bara på väg upp. Ner börjar det mjukt och drar sedan på mer och mer. Små delsteg gör höjden exakt
+    for (let i = 0; i < 4; i++) {
+      const d = dt / 4, up = P.vy > 0;
+      if (!up && !P.falling && P.strong) { const F = P.T * lerp(1, FLY.fall, P.strong); P.jerk = Math.max(0, 6 * (P.y - P.g * F * F / 2) / F ** 3) }
+      if (!up) P.falling += d;
+      const a = () => P.g + (up ? P.drag * P.vy * P.vy : P.jerk * P.falling);
+      P.vy -= a() * d / 2; P.x += P.vx * d; P.y += P.vy * d; P.vy -= a() * d / 2;
+    }
+    P.a += P.spin * dt;
     P.top = Math.max(P.top, P.y - REST);
     if (!P.passed && best() > 0 && P.top > best()) { P.passed = true; say('New best!', P.x, P.y + 2.2, '#fff'); SOUND.best() }
     if (P.y <= BALL && P.vy < 0) {
       P.y = BALL; SOUND.land(-P.vy); puff(P.x, .1, 6, ['#c8e6a0', '#fff'], 4);
       if (P.strong && P.vy < -20) { shake = Math.min(1.4, -P.vy / 60); puff(P.x, .2, 18, ['#c8e6a0', '#fff', '#b98a55'], 9) }
-      if (P.vy < -5) { P.vy = Math.min(5, P.vy * -.3); P.vx *= .5; P.spin *= .5; P.g = GRAV; P.strong = 0; P.v0 = 1 } else land();
+      if (P.vy < -5) { P.vy = Math.min(5, P.vy * -.3); P.vx *= .5; P.spin *= .5; P.g = GRAV; P.strong = 0; P.drag = P.jerk = 0 } else land();
     }
   }
   stepGnome(dt);
