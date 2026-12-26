@@ -38,6 +38,7 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, skatan |
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
+| `app/js/gnome.js` | Tomten som hämtar bollen och laddar |
 | `app/js/meter.js` | Siktmätaren och siktprickarna |
 | `app/js/hud.js` | Höjden, rekordlinjen, resultatet och texterna |
 | `app/js/sound.js` | Ljuden och vibrationen |

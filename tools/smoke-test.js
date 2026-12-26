@@ -44,7 +44,12 @@ const start = require('./browser'), path = require('path'), url = require('url')
   ok(a.start == 'snap' && a.slut == 'land' && a.perfect && Math.abs(a.top - 6) < .05, 'första skottet: ' + JSON.stringify(a));
   ok(a.sek < 4, 'för lång runda: ' + a.sek); ok(d.streak == 2 && d.top > a.top, 'andra skottet: ' + JSON.stringify(d));
   ok(e.streak == 0 && e.top < a.top && Math.abs(e.top - e.mål) < .05, 'snett skott: ' + JSON.stringify(e)); ok(e.best > a.top && e.sparat == e.best, 'rekordet sparas inte: ' + JSON.stringify(e));
-  const f = await p.evaluate(() => { for (let i = 0; i < 90; i++) step(STEP); return [mode, cam] }); ok(f[0] == 'ready' && f[1] == -7, 'kommer inte tillbaka till slangbellan: ' + f);
+  // Tomten hämtar bollen och laddar, var den än landar, och går hem sedan
+  const f = await p.evaluate(() => [0, 8, -8].map(x => { mode = 'land'; P.x = x; P.y = BALL; G.x = HOME; G.job = 'home'; let i = 0, bar = 0; while (mode == 'land' && i < 600) { step(STEP); if (G.job == 'carry') bar = 1; if (i++ % 5 == 0) draw() } const sek = i / 60; for (i = 0; i < 300; i++) step(STEP); return { sek, bar, mode, hem: G.job == 'home' && G.x == HOME } }));
+  ok(f.every(q => q.sek < 2.2 && q.bar && q.mode == 'ready' && q.hem) && await p.evaluate(() => cam) == -7, 'tomten: ' + JSON.stringify(f));
+  // Man slipper vänta på honom: ett tryck laddar direkt
+  await p.evaluate(() => { mode = 'land'; P.x = 5; P.y = BALL; for (let i = 0; i < 10; i++) step(STEP) }); await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200, 480);
+  ok(await p.evaluate(() => { step(STEP); return mode == 'ready' && pullLen() > .9 && G.job == 'back' }), 'man måste vänta på tomten'); await p.evaluate(() => letGo()); await p.mouse.up();
   await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200, 305); await p.mouse.up(); ok(await p.evaluate(() => mode) == 'ready', 'ett litet tryck skjuter');
   await p.click('#gear'); await p.click('#set-fx'); ok(await p.evaluate(() => S.mute && JSON.parse(localStorage.getItem(KEY)).mute), 'ljudet går inte att stänga av');
   console.log(fel.length ? 'FEL: ' + fel.join('; ') : 'OK: röktestet');

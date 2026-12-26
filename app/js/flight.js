@@ -51,7 +51,8 @@ function stepFlight(dt) {
       P.y = BALL; SOUND.land(-P.vy); puff(P.x, .1, 6, ['#c8e6a0', '#fff'], 4);
       if (P.vy < -5) { P.vy *= -.3; P.vx *= .5; P.spin *= .5 } else land();
     }
-  } else if (mode == 'land' && P.t > 1.1) toSling();
+  }
+  stepGnome(dt);
   const goal = Math.max(GROUND, P.y - 20);
   cam += (goal - cam) * Math.min(1, dt * (mode == 'fly' ? 9 : 6));
   if (cam - GROUND < .01) cam = GROUND;

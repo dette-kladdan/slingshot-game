@@ -2,6 +2,7 @@
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, tomten laddar:** efter varje skott springer tomten och hämtar pappersbollen, bär tillbaka den och laddar slangbellan (ägarens idé). Trycker man innan han är klar laddas den direkt, så att man aldrig måste vänta.
 - **27 dec 2026, pilen:** ägaren provade version 4. Det kändes ganska bra men var för lätt. Pilen svänger nu som en pendel: den bromsar in på sidorna och går snabbt förbi mitten.
 - **27 dec 2026, skottet (steg 1):** ägaren valde
   - **Släppet:** mätare med pil, som i förra spelet. Man släpper när pilen är i mitten.
@@ -13,7 +14,7 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 5 är steg 1, bara skottet: dra, sikta, släpp, höjden, rekordet och sviten. Uppdateringsknappen är provad av ägaren på telefonen och fungerar.
+Version 6 är steg 1, bara skottet: dra, sikta, släpp, höjden, rekordet och sviten. Uppdateringsknappen är provad av ägaren på telefonen och fungerar.
 
 Siffrorna är ett första förslag och ligger samlade i `SHOT` i `app/js/shot.js`: höjden är 6 m gånger drag, sikte och tajming. Sviten ger +6 % per skott utan tak. Perfekt är minst 95 % drag, högst 5 grader snett och pilen i det gröna fältet (cirka 50 ms).
 

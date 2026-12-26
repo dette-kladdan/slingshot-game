@@ -40,18 +40,19 @@ function fence() {
   }
 }
 
-// Tomten, sedd framifrån
-function gnome() {
-  for (const d of [-1, 1]) E(d * 5, 0, 6, 3.5, '#23233f');
+// Tomten. w är var i steget han är (0 = står still), look är åt vilket håll han tittar, up = armarna i luften
+function gnome(w = 0, look = 0, up = false) {
+  for (const d of [-1, 1]) { const q = Math.sin(w) * d; E(w ? d * 1.8 + q * 6 : d * 5, w ? -Math.max(0, Math.cos(w) * d) * 4 : 0, 6, 3.5, '#23233f') }
+  if (up) for (const d of [-1, 1]) { L('#3f6fa8', 5, [d * 7, -16], [d * 13, -34], [d * 9, -50]); E(d * 9, -51, 3, 3, '#f3c7a0') }
   Q('#3f6fa8', [-10, -1], [-7, -19], [7, -19], [10, -1]);
   E(0, -22, 8, 7, '#f3c7a0'); Q('#fffdf6', [-9, -21], [-6, -10], [0, -4], [6, -10], [9, -21]);
   const blink = !calm && time % 4.2 > 4.05;
-  for (const x of [-3, 3]) E(x, -24, 1.3, blink ? .3 : 1.6, '#23233f');
-  E(0, -21, 2.8, 2.4, '#e89a7a');
+  for (const x of [-3, 3]) E(x + look * 2, -24, 1.3, blink ? .3 : 1.6, '#23233f');
+  E(look * 3, -21, 2.8, 2.4, '#e89a7a');
   Q('#d8392f', [-10, -25], [-3, -40], [5, -49], [6, -36], [10, -25]); L('#b52a22', 3, [-9, -25], [9, -25]);
 }
 
-// Vindskyddet av pinnar med tomten i öppningen
+// Vindskyddet av pinnar, där tomten bor
 function shelter() {
   Q('#5a3a26', [-41, 0], [-5, -66], [5, -66], [41, 0]);
   Q('#3a2519', [-20, 0], [0, -48], [20, 0]);
@@ -62,7 +63,6 @@ function shelter() {
   Q('#3a2519', [-14, 0], [0, -46], [14, 0]);
   B('#e2bd8a', -13, -61, 26, 4, 2); B('#c08a55', -12, -56, 24, 4, 2);
   for (const [x, y] of [[-37, -13], [36, -9], [23, -37], [-22, -40]]) E(x, y, 5, 3, '#57a35a');
-  c.save(); c.translate(0, 1); c.scale(.92, .92); gnome(); c.restore();
 }
 
 function campfire() {
@@ -127,5 +127,7 @@ function yard() {
   at(0, 0, () => B('#c79f63', -46, 6, 92, 12, 6));
   at(-6, -.35, shelter);
   at(-2.9, -.35, campfire);
+  if (G.job == 'home') drawGnome();
   at(0, 0, sling);
+  if (G.job != 'home') drawGnome();
 }

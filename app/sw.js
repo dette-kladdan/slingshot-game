@@ -1,8 +1,8 @@
 // Gör att spelet startar utan nät. Med nät hämtas alltid senaste index.html, så ändringar syns direkt.
 // Varje version har en egen cache med alla sina filer, så att gamla och nya filer aldrig blandas. Numret höjs av tools/version.js
-const V = 5;
+const V = 6;
 const CACHE = 'slingshot-v' + V, FONTS = 'slingshot-fonts';
-const CODE = ['style.css', 'js/draw.js', 'js/save.js', 'js/sound.js', 'js/shot.js', 'js/flight.js', 'js/meter.js', 'js/hud.js', 'js/world.js', 'js/yard.js', 'js/settings.js', 'js/main.js'];
+const CODE = ['style.css', 'js/draw.js', 'js/save.js', 'js/sound.js', 'js/shot.js', 'js/flight.js', 'js/gnome.js', 'js/meter.js', 'js/hud.js', 'js/world.js', 'js/yard.js', 'js/settings.js', 'js/main.js'];
 const FILES = ['./', ...CODE.map(f => f + '?v=' + V), 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
