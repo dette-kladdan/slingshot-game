@@ -102,14 +102,14 @@ function magpie() {
   c.restore();
 }
 
-// En röd ballong som svävar till vänster på himlen
-function balloon() {
-  const sway = calm ? 0 : Math.sin(time * .9), y = H * .21 + (cam - GROUND) * PX + (calm ? 0 : Math.sin(time * 1.3) * 7);
+// En ballong som svävar på himlen. px och py är platsen som andel av skärmen
+function balloon(px, py, col, dark, o = 0) {
+  const sway = calm ? 0 : Math.sin(time * .9 + o), y = H * py + (cam - GROUND) * PX + (calm ? 0 : Math.sin(time * 1.3 + o) * 7);
   c.save();
-  c.translate(W * .27 - camX * PX + sway * 6, y); c.rotate(sway * .05);
+  c.translate(W * px - camX * PX + sway * 6, y); c.rotate(sway * .05);
   c.strokeStyle = '#23233f'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, 38); c.quadraticCurveTo(-9 - sway * 4, 62, 2 - sway * 8, 88); c.stroke();
-  Q('#b52a22', [-5, 41], [0, 33], [5, 41]);
-  E(0, 0, 28, 34, '#e8473d'); E(-10, -13, 6, 10, '#ffffff88');
+  Q(dark, [-5, 41], [0, 33], [5, 41]);
+  E(0, 0, 28, 34, col); E(-10, -13, 6, 10, '#ffffff88');
   c.restore();
 }
 
