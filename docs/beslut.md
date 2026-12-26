@@ -46,3 +46,4 @@ Version 9: skottet och flygkänslan för starka skott. Siffrorna för skottet li
 ## Idéer som inte är bestämda
 
 - **Tomten som snickrar (ägarens idé, 27 dec 2026):** spelet kretsar kring slangbellan och tomten. Det är tomten som bygger på slangbellan. Han vill ha sällsynta grejer som finns på månen, olika planeter och liknande, så man måste försöka ta sig dit och hämta dem. Med dem uppgraderas tomtens verkstad, så att han blir bättre och bättre på att uppgradera slangbellan och det man skjuter iväg. Ägaren är inte säker än på hur spelet ska bli.
+- **Bränsle av träffar (ägarens idé, 27 dec 2026):** kanske får man någon typ av bränsle av att träffa saker i luften, till exempel fåglar. Det man träffar ska ge någonting. Tolkning att prova: en träff ger en dutt till med raketen.
