@@ -36,16 +36,17 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/style.css` | Utseendet på knappar och menyer |
 | `app/js/draw.js` | Canvasen, kameran och rithjälparna `E` `Q` `B` `L` `at` |
 | `app/js/world.js` | Himlen, molnen, bergen, kullarna och skogen |
-| `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, ballongerna |
+| `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, ballongerna, skatan |
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
+| `app/js/speed.js` | Fartkänslan: kameran, zoomen, fartstrecken och höjdstrecken |
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
-| `app/js/magpie.js` | Skatan (`BIRD`), prylarna hon snor, träffen och studsen |
 | `app/js/gnome.js` | Tomten som hämtar bollen och laddar |
 | `app/js/meter.js` | Siktmätaren och siktprickarna |
 | `app/js/hud.js` | Höjden, rekordlinjen, resultatet och texterna |
 | `app/js/sound.js` | Ljuden och vibrationen |
 | `app/js/save.js` | Sparfilen `S`, med eget versionsnummer och `upgrade()` för gamla sparfiler |
 | `app/js/settings.js` | Inställningarna och versionskollen |
+| `app/js/cheat.js` | Fuskmenyn med starkare slangbellor att prova |
 | `app/js/main.js` | Spelloopen med fast tidssteg |
 | `app/sw.js` | Start utan nät. En cache per version, så att gamla och nya filer aldrig blandas |
 | `tools/` | Versionen, testerna, utläggningen och ikonerna |

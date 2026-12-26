@@ -9,12 +9,13 @@ const SHOT = {
   fullPull: .95, straight: 5, // så mycket drag och högst så många grader snett får ett perfekt skott ha
   streak: .06,      // så mycket extra höjd per perfekt skott i rad
 };
+let power = SHOT.top; // meter för ett perfekt skott med den slangbella man har
 const deg = r => r * 180 / Math.PI;
 
 // Pilen: 0 är vänsterkanten, 1 högerkanten, .5 mitten. Den svänger som en pendel: bromsar in på sidorna och är snabbast i mitten
 const needle = t => .5 - .5 * Math.cos(Math.PI * t / SHOT.sweep);
 
-// Höjden är 6 meter gånger drag, sikte och tajming, plus sviten. Allt annat vore svårt att förstå efteråt
+// Höjden är slangbellans styrka (power) gånger drag, sikte och tajming, plus sviten. Allt annat vore svårt att förstå efteråt
 function judge(pull, angle, n, streak) {
   const d = Math.abs(n - .5) * 2, a = Math.abs(deg(angle));
   const hit = d <= SHOT.perfect;
@@ -26,7 +27,7 @@ function judge(pull, angle, n, streak) {
   };
   r.streak = r.perfect ? streak + 1 : 0;
   r.bonus = Math.max(0, r.streak - 1) * SHOT.streak;
-  r.height = SHOT.top * r.pull * r.aim * r.timing * (1 + r.bonus);
+  r.height = power * r.pull * r.aim * r.timing * (1 + r.bonus);
   return r;
 }
 

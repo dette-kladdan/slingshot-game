@@ -3,20 +3,25 @@ const STEP = 1 / 60;
 function step(dt) { time += dt; stepFlight(dt) }
 
 function draw() {
-  c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  // Zoomen gör att det får plats mer värld på skärmen. Alla ritfunktioner räknar med W och H
+  const w0 = W, h0 = H; W /= zoom; H /= zoom;
+  c.setTransform(scale * dpr * zoom, 0, 0, scale * dpr * zoom, 0, 0);
   if (shake && !calm) c.translate(Math.sin(time * 91) * 6 * shake, Math.cos(time * 77) * 6 * shake);
   world();
+  magpie();
   balloon(.47, .13, '#ffc933', '#d18a10', 2);
   balloon(.27, .21, '#e8473d', '#b52a22');
   yard();
   drawBest();
   meter();
-  drawBird();
-  drawLoot();
   aimDots();
+  drawTicks();
+  drawSpeed();
   drawBits();
   flyingBall();
+  nearClouds();
   drawTexts();
+  W = w0; H = h0;
   height();
 }
 

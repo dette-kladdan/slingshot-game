@@ -1,10 +1,15 @@
 // Himlen och landskapet i lager. par = hur mycket lagret följer med kameran: 0 är stilla långt bort, 1 är samma plan som bollen
 const layerY = (base, par) => H - (base - (cam - GROUND) * par - GROUND) * PX;
 
+// Himlens färg uppe och nere på olika höjder
+const SKY = [[0, [74, 184, 214], [255, 226, 170]], [60, [58, 160, 214], [205, 232, 222]], [250, [52, 150, 214], [165, 224, 236]], [1000, [35, 102, 184], [108, 187, 228]]];
+const mix = (a, b, t) => `rgb(${a.map((v, i) => lerp(v, b[i], t) | 0)})`;
 function sky() {
+  const u = Math.max(0, cam); let k = 0; while (k < SKY.length - 2 && u > SKY[k + 1][0]) k++;
+  const a = SKY[k], b = SKY[k + 1], t = clamp((u - a[0]) / (b[0] - a[0]), 0, 1);
   const g = c.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, 'rgb(74,184,214)');
-  g.addColorStop(1, 'rgb(255,226,170)');
+  g.addColorStop(0, mix(a[1], b[1], t));
+  g.addColorStop(1, mix(a[2], b[2], t));
   c.fillStyle = g;
   c.fillRect(-9, -9, W + 18, H + 18);
   E(W * .8 - camX * .6, H * .2 + (cam - GROUND) * 2.6, 44, 44, '#fff3cf');
@@ -70,3 +75,6 @@ function world() {
   hills('#5fb287', 3.6, 20, .014, 3, .52);
   forest('#43916f', 1.7, 62, 40, .74, 71);
 }
+
+// Stora moln framför allt annat, högre upp. De susar förbi och gör att man känner farten
+function nearClouds() { if (cam > 12) { const a = clamp((cam - 12) / 25, 0, 1); clouds(30, 1.9, .3 * a, 620) } }

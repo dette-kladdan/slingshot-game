@@ -1,5 +1,5 @@
 // Texterna ovanpå spelet: höjden, rekordet, sviten och hur skottet blev
-const metres = v => v.toFixed(1) + ' m';
+const metres = v => (v < 100 ? v.toFixed(1) : Math.round(v)) + ' m';
 const pct = v => Math.round(v * 100) + '%';
 let shown = '';
 
@@ -8,8 +8,7 @@ function height() {
   if (t != shown) $('height').textContent = shown = t;
 }
 function hud() {
-  $('best').textContent = S.best > 0 ? 'Best ' + metres(S.best) : '';
-  $('loot').hidden = !S.loot; $('loot-n').textContent = S.loot;
+  $('best').textContent = (TRIAL.on ? `Test ${power} m  ` : '') + (best() > 0 ? 'Best ' + metres(best()) : '');
   $('streak').hidden = streak < 1;
   $('streak').textContent = streak < 2 ? 'Perfect shot!' : `${streak} perfect in a row  +${Math.round((streak - 1) * SHOT.streak * 100)}%`;
   $('hint').hidden = !!shot; $('result').hidden = !shot;
@@ -17,8 +16,8 @@ function hud() {
 }
 
 function drawBest() {
-  if (S.best < .3) return;
-  const y = H - (S.best + REST - cam) * PX;
+  if (best() < .3) return;
+  const y = H - (best() + REST - cam) * PX;
   if (y < -20 || y > H) return;
   c.setLineDash([3, 11]); L('#ffc933', 3, [0, y], [W, y]); c.setLineDash([]);
   B('#ffc933', W - 62, y - 13, 54, 26, 13);

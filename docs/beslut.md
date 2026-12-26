@@ -6,7 +6,7 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 1. Uppgraderingar gör bra skott bättre men räddar inte dåliga. De höjer taket, inte golvet.
 2. Bättre grejer är svårare att bemästra, till exempel snabbare pil eller mindre grönt fält.
-3. Det räcker inte att komma högt, man måste träffa tomtens grejer.
+3. Det räcker inte att komma högt, det man samlar på vägen ska också spela roll. (Var från början "man måste träffa tomtens grejer", ändrat efter att skatan togs bort.)
 4. Varje ny plats ändrar skottet, till exempel vind bland molnen eller lägre tyngdkraft på månen.
 5. Aldrig någon motor att hålla inne, inte ens i rymden.
 
@@ -14,9 +14,13 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, raketer och svängning:** det ska finnas raketer, och man ska kunna svänga lite. Raketen, svängningen, power-ups och andra roliga grejer går att uppgradera. Men man håller aldrig inne tummen: man **duttar och tajmar** raketen, och det är så man kommer högre. Exakt hur duttandet funkar är inte bestämt. (Ersätter förslaget i nytt-spel.md att raketerna bara puttar i sidled.)
+- **27 dec 2026, betalningen:** man får betalt efter hur högt man kommer och hur mycket saker man samlar på sig under rundan. Det är så spelet ska funka.
+- **27 dec 2026, skatan är borttagen som mål:** ägaren provade version 8. Det var inte roligt att träffa henne, troligen för att hon rörde sig. Lärdom: saker att träffa eller samla ska inte flyga fram och tillbaka. Hon flyger bara förbi som dekoration nu.
+- **27 dec 2026, flygkänslan:** i förra spelet kändes flygningen inte bra. Med en uppgraderad slangbella ska man få en jäkla fart i början, och det ska kännas att det går fort. Sedan bromsar gravitationen in en sakta, det går saktare och saktare, man hänger i toppen och åker ner igen. Man ska ändå hinna med att reagera, träffa saker och krångla på vägen.
 - **27 dec 2026, grunden för uppgraderingarna:** det roligaste i förra spelet var att långsamt uppgradera slangbellan och allt annat och komma högre och högre varje gång. Den känslan ska vara kärnan. Man uppgraderar i små steg och kommer lite högre, men **höjden är alltid skottets kvalitet gånger uppgraderingarna**, så att man aldrig bara kan luta sig tillbaka. Vilka uppgraderingar det blir och hur man betalar är inte bestämt.
 - **27 dec 2026, svårigheten i skottet:** version 7 är lagom. Rör inte pendeln eller det gröna fältet.
-- **27 dec 2026, första saken att träffa (steg 2):** skatan har snott något av tomten. Hon svävar fram och tillbaka. En träff får bollen att studsa uppåt, så att den kan slå rekord, och prylen samlas: tomten hämtar den och en räknare visar hur många man har.
+- **27 dec 2026, första saken att träffa (steg 2, gäller inte längre):** skatan har snott något av tomten. Hon svävar fram och tillbaka. En träff får bollen att studsa uppåt, så att den kan slå rekord, och prylen samlas: tomten hämtar den och en räknare visar hur många man har.
 - **27 dec 2026, gröna fältet:** pendeln var fortfarande för lätt. Fältet är nu 40 % mindre (cirka 30 ms i stället för 50). Rörelsen är oförändrad.
 - **27 dec 2026, tomten laddar:** efter varje skott springer tomten och hämtar pappersbollen, bär tillbaka den och laddar slangbellan (ägarens idé). Trycker man innan han är klar laddas den direkt, så att man aldrig måste vänta.
 - **27 dec 2026, pilen:** ägaren provade version 4. Det kändes ganska bra men var för lätt. Pilen svänger nu som en pendel: den bromsar in på sidorna och går snabbt förbi mitten.
@@ -30,12 +34,14 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 8 är steg 2: skottet, och skatan att träffa. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för skatan i `BIRD` i `app/js/magpie.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 9: skottet och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `launch()` och `riseTime()` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
-- Skatan flyger 1,9 till 2,9 m över slangbellan, 4 m åt varje håll, en vända på 7 sekunder. En träff ger 2 m extra höjd. Hon kan träffas både på väg upp och på väg ner.
-- Prylarna är bara en räknare än. De gör inget. Tanken är att de ska gå till tomtens verkstad (se idéerna).
+- Uppgraderingar finns inte än. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet.
+- Vanliga skott på 6 m flyger precis som förut.
 
-**Väntar på ägarens tumme:** är det kul att sikta på skatan tjugo gånger i rad? Steg 3 är mynt, tre uppgraderingar och styrraketer, men det ska pratas igenom först. Ballongerna på himlen är bara dekoration.
+**Väntar på ägarens tumme:** känns farten rätt med en stark slangbella?
+
+**Att bestämma:** hur duttar och tajmar man raketen, hur svänger man, och vad samlar man på sig i luften? Sakerna ska inte flyga fram och tillbaka, det var därför skatan inte var rolig.
 
 ## Idéer som inte är bestämda
 

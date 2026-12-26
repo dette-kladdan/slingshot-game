@@ -39,7 +39,7 @@ const start = require('./browser'), path = require('path'), url = require('url')
     await p.mouse.up();
     return p.evaluate(() => { const start = mode; let i = 0; for (; i < 1200 && mode != 'land'; i++) { step(STEP); if (i % 9 == 0) draw() } return { start, sek: i / 60, top: P.top, mål: shot.height, perfect: shot.perfect, streak, best: S.best, sparat: JSON.parse(localStorage.getItem(KEY)).best, slut: mode } });
   };
-  await p.evaluate(() => { window.FAST = 1; S.best = 0; save(); M.on = false; M.wait = 1e9; loot.length = 0 }); // utan skatan först
+  await p.evaluate(() => { window.FAST = 1; S.best = 0; save() });
   const a = await skott(0, 250, true), d = await skott(0, 250, true), e = await skott(70, 90, false);
   ok(a.start == 'snap' && a.slut == 'land' && a.perfect && Math.abs(a.top - 6) < .05, 'första skottet: ' + JSON.stringify(a));
   ok(a.sek < 4, 'för lång runda: ' + a.sek); ok(d.streak == 2 && d.top > a.top, 'andra skottet: ' + JSON.stringify(d));
@@ -47,28 +47,26 @@ const start = require('./browser'), path = require('path'), url = require('url')
   // Tomten hämtar bollen och laddar, var den än landar, och går hem sedan
   const f = await p.evaluate(() => [0, 8, -8].map(x => { mode = 'land'; P.x = x; P.y = BALL; G.x = HOME; G.job = 'home'; let i = 0, bar = 0; while (mode == 'land' && i < 600) { step(STEP); if (G.job == 'carry') bar = 1; if (i++ % 5 == 0) draw() } const sek = i / 60; for (i = 0; i < 300; i++) step(STEP); return { sek, bar, mode, hem: G.job == 'home' && G.x == HOME } }));
   ok(f.every(q => q.sek < 2.2 && q.bar && q.mode == 'ready' && q.hem) && await p.evaluate(() => cam) == -7, 'tomten: ' + JSON.stringify(f));
-  // Skatan: en träff ger studs, en pryl i räknaren och ett ärende åt tomten. En miss ger ingenting
-  const m = await p.evaluate(() => {
-    const kör = (träff, h) => {
-      S.loot = 0; S.best = 50; letGo(); toSling(); newBird(); M.off = 0; let i = 0;
-      while (i++ < 3000 && !(träff ? Math.abs(M.x) < .3 : Math.abs(M.x) > 3.8)) step(STEP);
-      let upp = 0; shoot(1, 0, .5); shot.height = h; for (i = 0; mode != 'land' && i < 900; i++) { step(STEP); if (mode == 'fly' && P.vy > 0 && !P.landat) upp = S.loot; if (P.vy < 0) P.landat = 1; if (i % 5 == 0) draw() }
-      P.landat = 0; const r = { upp, top: P.top, loot: S.loot, sparat: JSON.parse(localStorage.getItem(KEY)).loot, mark: loot.length };
-      M.wait = 1e9; for (i = 0; i < 700; i++) { step(STEP); if (i % 25 == 0) draw() }
-      return { ...r, kvar: loot.length, hem: G.job == 'home' && !G.item, mode };
-    };
-    const ut = { träff: kör(1, 6), svag: kör(1, 3.2), miss: kör(0, 6), lägen: [] };
-    for (let k = 0; k < 40; k++) { newBird(); ut.lägen.push(M.base - REST) }
-    M.on = false; M.wait = 1e9; texts.length = 0; return ut;
-  });
-  ok(Math.abs(m.träff.top - 8) < .1 && m.träff.loot == 1 && m.träff.sparat == 1, 'träffen: ' + JSON.stringify(m.träff)); ok(m.svag.top < m.träff.top - 2, 'studsen räddar ett dåligt skott: ' + m.svag.top);
-  ok(m.träff.kvar == 0 && m.träff.hem && m.träff.mode == 'ready', 'tomten hämtar inte prylen: ' + JSON.stringify(m.träff)); ok(Math.abs(m.miss.top - 6) < .05 && !m.miss.upp, 'missen: ' + JSON.stringify(m.miss));
-  ok(m.lägen.every(y => y >= 1.9 && y <= 2.9), 'skatans höjd: ' + m.lägen);
+  // Starka skott: rätt höjd, smäll i starten, häng i toppen, hinner med att se, och tillbaka i tid
+  const u = await p.evaluate(() => [30, 100, 300].map(m => {
+    setPower(m); S.best = 5; letGo(); toSling(); shoot(1, .06, .5);
+    let i = 0, upp = 0, v0 = 0, halv = 0, syns = true, z = 1;
+    for (; mode != 'land' && i < 1500; i++) {
+      step(STEP); if (i % 6 == 0) draw();
+      if (mode == 'fly') { v0 ||= P.vy; if (P.vy > 0 && P.strong) { upp = i / 60; if (P.top < shot.height / 2) halv = i / 60 } const y = (P.y - cam) * PX * zoom / H, x = Math.abs(P.x - camX) * PX * zoom / W; if (y < .03 || y > .9 || x > .47) syns = false; z = Math.min(z, zoom) }
+    }
+    const r = { m, top: P.top, mål: shot.height, upp, halv, v0, sek: i / 60, syns, z, best: S.best }; i = 0; while (mode == 'land' && i++ < 400) step(STEP); r.hem = i / 60; for (i = 0; i < 240; i++) step(STEP); r.cam = [cam, camX, zoom]; return r;
+  }));
+  for (const q of u) ok(Math.abs(q.top - q.mål) < q.mål * .01 && q.halv < q.upp * .3 && q.syns && q.sek < 10 && q.hem < 2.2 && q.best == 5 && q.cam[0] == -7 && q.cam[1] == 0 && q.cam[2] > .99, 'starkt skott: ' + JSON.stringify(q));
+  if (process.argv[2]) console.log(u);
+  await p.evaluate(() => { setPower(SHOT.top); toSling() });
   // Man slipper vänta på honom: ett tryck laddar direkt
   await p.evaluate(() => { mode = 'land'; P.x = 5; P.y = BALL; for (let i = 0; i < 10; i++) step(STEP) }); await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200, 480);
   ok(await p.evaluate(() => { step(STEP); return mode == 'ready' && pullLen() > .9 && G.job == 'back' }), 'man måste vänta på tomten'); await p.evaluate(() => letGo()); await p.mouse.up();
   await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200, 305); await p.mouse.up(); ok(await p.evaluate(() => mode) == 'ready', 'ett litet tryck skjuter');
   await p.click('#gear'); await p.click('#set-fx'); ok(await p.evaluate(() => S.mute && JSON.parse(localStorage.getItem(KEY)).mute), 'ljudet går inte att stänga av');
+  for (let i = 0; i < 3; i++) await p.mouse.click(30, 30); ok(await p.isVisible('#powers'), 'fuskmenyn öppnas inte'); // inställningarna är öppna här
+  await p.click('[data-m="100"]'); ok(await p.evaluate(() => power == 100 && TRIAL.on && $('cheat').hidden), 'fuskmenyn byter inte slangbella');
   console.log(fel.length ? 'FEL: ' + fel.join('; ') : 'OK: röktestet');
   await b.close(); process.exit(fel.length ? 1 : 0);
 })().catch(e => { console.log(e); process.exit(1) });

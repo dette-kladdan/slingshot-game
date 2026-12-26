@@ -1,0 +1,24 @@
+// Fuskmenyn, bara för att prova. Tre snabba tryck högst upp till vänster när inställningarna är öppna. Tas bort före släpp
+const TRIAL = { on: false, best: 0 }; // provskott med en starkare slangbella rör aldrig det riktiga rekordet
+let taps = [];
+const corner = e => e.clientX < 130 && e.clientY < 150;
+
+function setPower(m) {
+  power = m; TRIAL.on = m != SHOT.top; TRIAL.best = 0; streak = 0; shot = null;
+  for (const b of $('powers').children) b.setAttribute('aria-pressed', +b.dataset.m == m);
+  if (mode != 'ready') toSling();
+  hud();
+}
+function cheat(open) { $('cheat').hidden = !open; if (open) { settings(false); $('wipe').textContent = 'Reset record' } }
+
+$('set').addEventListener('pointerdown', e => {
+  if (!corner(e)) return;
+  taps = [...taps.filter(t => e.timeStamp - t < 1200), e.timeStamp];
+  if (taps.length >= 3) { taps = []; cheat(true) }
+});
+$('powers').onclick = e => { const m = +e.target.dataset?.m; if (m) { setPower(m); cheat(false) } };
+$('wipe').onclick = () => {
+  if ($('wipe').textContent != 'Tap again to reset') return $('wipe').textContent = 'Tap again to reset';
+  S.best = 0; save(); setPower(SHOT.top); cheat(false);
+};
+$('cheat-ok').onclick = () => cheat(false);

@@ -90,7 +90,28 @@ function sling() {
   if (held) { c.save(); c.translate(bx, by - 6); paperBall(); c.restore() }
   L('#e8473d', 4, [-20, -60], [bx - 7, by + 4]); L('#5a3322', 7, [bx - 7, by + 6], [bx + 7, by + 6]);
 }
-function flyingBall() { if (mode == 'fly' || mode == 'land') at(P.x, P.y, paperBall, P.a) }
+function flyingBall() {
+  if (mode != 'fly' && mode != 'land') return;
+  const k = mode == 'fly' && !calm ? P.strong * clamp(Math.abs(P.vy) / 110, 0, 1) : 0;
+  at(P.x, P.y, () => {
+    const z = .4 + .6 / zoom; // lite större när kameran zoomar ut, så att man inte tappar bort den
+    if (k > .05) { c.globalAlpha = .5 * k; const d = Math.sign(P.vy); Q('#fff', [-11 * z, 0], [11 * z, 0], [0, d * (40 + 150 * k)]); c.globalAlpha = 1 }
+    c.scale(z * (1 - .22 * k), z * (1 + .4 * k)); c.rotate(P.a * (1 - k)); paperBall();
+  });
+}
+
+// Skatan flyger förbi då och då, i lite olika höjd varje gång. Bara dekoration
+function magpie() {
+  if (calm) return;
+  const every = 13, n = Math.floor(time / every), x = (time % every) * 75 - 60;
+  if (x > W + 60) return;
+  const f = Math.sin(time * 11) * 11;
+  c.save();
+  c.translate(x, H * (.3 + hash(n + 2) * .12) + Math.sin(time * 1.7) * 9 + (cam - GROUND) * PX);
+  Q('#23233f', [-10, 0], [-28, -3], [-26, 4]); E(0, 0, 13, 8, '#23233f'); E(3, 3, 8, 5, '#fff'); E(12, -4, 6.5, 6.5, '#23233f');
+  Q('#ffc933', [17, -6], [25, -3], [17, -1]); E(14, -5, 1.7, 1.7, '#fff'); Q('#3f5f9f', [-7, -2], [-3, -7 - f], [7, -2]);
+  c.restore();
+}
 
 // En ballong som svävar på himlen. px och py är platsen som andel av skärmen
 function balloon(px, py, col, dark, o = 0) {
