@@ -14,6 +14,7 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 - Prata igenom idén först, bygg när ägaren säger till. Ett steg i taget. Ägaren är inte programmerare och sitter ofta på telefonen.
 - Känslan först, balansen sist. Ägarens tumme avgör.
 - En ny sak läggs bara till om den gör skottet eller flygningen roligare.
+- **Mot övermakt:** de fem reglerna i `docs/beslut.md` gäller allt som byggs.
 - Säg ärligt vad som inte är provat.
 - Repot är publikt: skriv aldrig in nycklar, lösenord, e-post eller annat privat, inte heller i commits. Använd GitHubs noreply-adress som avsändare.
 
@@ -35,9 +36,10 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/style.css` | Utseendet på knappar och menyer |
 | `app/js/draw.js` | Canvasen, kameran och rithjälparna `E` `Q` `B` `L` `at` |
 | `app/js/world.js` | Himlen, molnen, bergen, kullarna och skogen |
-| `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, skatan |
+| `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, ballongerna |
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
+| `app/js/magpie.js` | Skatan (`BIRD`), prylarna hon snor, träffen och studsen |
 | `app/js/gnome.js` | Tomten som hämtar bollen och laddar |
 | `app/js/meter.js` | Siktmätaren och siktprickarna |
 | `app/js/hud.js` | Höjden, rekordlinjen, resultatet och texterna |

@@ -4,13 +4,13 @@ const GRAV = 12, BALL = .6, SNAP = .05;
 const P = { x: 0, y: REST, vx: 0, vy: 0, a: 0, spin: 0, top: 0, t: 0 };
 const texts = [], bits = [];
 
-const say = (s, x, y, col) => texts.push({ s, x, y, col, t: 0 });
+const say = (s, x, y, col, size = 30, l = 1.1) => texts.push({ s, x, y, col, size, l, t: 0 });
 function puff(x, y, n, cols, v) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, q = v * (.3 + Math.random() * .7); bits.push({ x, y, vx: Math.cos(a) * q, vy: Math.sin(a) * q, r: .1 + Math.random() * .18, t: 0, l: .35 + Math.random() * .4, col: cols[i % cols.length] }) } }
 
 function shoot(len, angle, n) {
   shot = { ...judge(len, angle, n, streak), n, at: time, angle, fromX: pull.x, fromY: pull.y };
   streak = shot.streak;
-  Object.assign(P, { x: pull.x, y: REST + pull.y, a: 0, top: 0, t: 0, passed: false });
+  Object.assign(P, { x: pull.x, y: REST + pull.y, a: 0, top: 0, t: 0, passed: false, hit: false });
   letGo(); mode = 'snap';
   SOUND.shot(shot.timing); buzz(shot.hit ? [30, 30, 50] : 15);
   if (shot.hit) { shake = 1; SOUND.perfect(Math.max(1, streak)) }
@@ -35,7 +35,7 @@ function land() {
 
 function stepFlight(dt) {
   shake = Math.max(0, shake - dt * 3.5); wobble = Math.max(0, wobble - dt * 1.6);
-  for (const l of [texts, bits]) for (let i = l.length; i--;) if ((l[i].t += dt) > (l[i].l || 1.1)) l.splice(i, 1);
+  for (const l of [texts, bits]) for (let i = l.length; i--;) if ((l[i].t += dt) > l[i].l) l.splice(i, 1);
   for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy -= 14 * dt }
   if (mode == 'ready' && pullLen() >= .15) charge += dt; else if (mode == 'ready') charge = 0;
   P.t += dt;
@@ -52,6 +52,7 @@ function stepFlight(dt) {
       if (P.vy < -5) { P.vy *= -.3; P.vx *= .5; P.spin *= .5 } else land();
     }
   }
+  stepBird(dt);
   stepGnome(dt);
   const goal = Math.max(GROUND, P.y - 20);
   cam += (goal - cam) * Math.min(1, dt * (mode == 'fly' ? 9 : 6));

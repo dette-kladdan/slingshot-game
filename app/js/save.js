@@ -1,6 +1,6 @@
 // Sparfilen. Det gamla spelet ligger på samma webbadress och delar lagring med det här, så nyckeln får aldrig börja på "snodden"
 const KEY = 'slingshot-game', SAVE_V = 1;
-const fresh = () => ({ v: SAVE_V, best: 0, mute: false });
+const fresh = () => ({ v: SAVE_V, best: 0, mute: false, loot: 0 });
 
 // Gör om äldre sparfiler till dagens form. När SAVE_V höjs: lägg till ett steg här, till exempel if (d.v < 2) {...}
 function upgrade(d) {

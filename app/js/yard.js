@@ -1,4 +1,4 @@
-// Bakgården: allt som står på marken, och skatan
+// Bakgården: allt som står på marken
 function fir(x, h, dark) {
   at(x, 0, () => {
     const w = h * PX * .2, t = h * PX;
@@ -91,19 +91,6 @@ function sling() {
   L('#e8473d', 4, [-20, -60], [bx - 7, by + 4]); L('#5a3322', 7, [bx - 7, by + 6], [bx + 7, by + 6]);
 }
 function flyingBall() { if (mode == 'fly' || mode == 'land') at(P.x, P.y, paperBall, P.a) }
-
-// Skatan flyger förbi då och då, i lite olika höjd varje gång
-function magpie() {
-  if (calm) return;
-  const every = 13, n = Math.floor(time / every), x = (time % every) * 75 - 60;
-  if (x > W + 60) return;
-  const f = Math.sin(time * 11) * 11;
-  c.save();
-  c.translate(x, H * (.3 + hash(n + 2) * .12) + Math.sin(time * 1.7) * 9 + (cam - GROUND) * PX);
-  Q('#23233f', [-10, 0], [-28, -3], [-26, 4]); E(0, 0, 13, 8, '#23233f'); E(3, 3, 8, 5, '#fff'); E(12, -4, 6.5, 6.5, '#23233f');
-  Q('#ffc933', [17, -6], [25, -3], [17, -1]); E(14, -5, 1.7, 1.7, '#fff'); Q('#3f5f9f', [-7, -2], [-3, -7 - f], [7, -2]);
-  c.restore();
-}
 
 // En ballong som svävar på himlen. px och py är platsen som andel av skärmen
 function balloon(px, py, col, dark, o = 0) {

@@ -8,10 +8,11 @@ function draw() {
   world();
   balloon(.47, .13, '#ffc933', '#d18a10', 2);
   balloon(.27, .21, '#e8473d', '#b52a22');
-  magpie();
   yard();
   drawBest();
   meter();
+  drawBird();
+  drawLoot();
   aimDots();
   drawBits();
   flyingBall();

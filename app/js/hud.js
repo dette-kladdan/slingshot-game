@@ -9,6 +9,7 @@ function height() {
 }
 function hud() {
   $('best').textContent = S.best > 0 ? 'Best ' + metres(S.best) : '';
+  $('loot').hidden = !S.loot; $('loot-n').textContent = S.loot;
   $('streak').hidden = streak < 1;
   $('streak').textContent = streak < 2 ? 'Perfect shot!' : `${streak} perfect in a row  +${Math.round((streak - 1) * SHOT.streak * 100)}%`;
   $('hint').hidden = !!shot; $('result').hidden = !shot;
@@ -26,10 +27,14 @@ function drawBest() {
 function drawBits() { for (const b of bits) { c.globalAlpha = 1 - b.t / b.l; at(b.x, b.y, () => E(0, 0, b.r * PX, b.r * PX, b.col)) } c.globalAlpha = 1 }
 function drawTexts() {
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-  for (const t of texts) at(t.x, t.y + (calm ? 0 : t.t * 1.2), () => {
-    const z = calm ? 1 : t.t < .12 ? .5 + t.t * 5.4 : Math.max(1, 1.15 - (t.t - .12) * 1.5);
-    c.globalAlpha = Math.min(1, (1.1 - t.t) * 3); c.scale(z, z); c.font = '400 30px "Lilita One",sans-serif';
-    c.strokeStyle = '#23233f'; c.lineWidth = 7; c.strokeText(t.s, 0, 0); c.fillStyle = t.col; c.fillText(t.s, 0, 0);
-  });
+  for (const t of texts) {
+    c.font = `400 ${t.size}px "Lilita One",sans-serif`;
+    const edge = Math.max(0, W / 2 - c.measureText(t.s).width / 2 - 8) / PX, x = Math.max(-edge, Math.min(edge, t.x)); // håll texten på skärmen
+    at(x, t.y + (calm ? 0 : t.t * 1.2), () => {
+      const z = calm ? 1 : t.t < .12 ? .5 + t.t * 5.4 : Math.max(1, 1.15 - (t.t - .12) * 1.5);
+      c.globalAlpha = Math.min(1, (t.l - t.t) * 3); c.scale(z, z);
+      c.strokeStyle = '#23233f'; c.lineWidth = t.size * .23; c.strokeText(t.s, 0, 0); c.fillStyle = t.col; c.fillText(t.s, 0, 0);
+    });
+  }
   c.globalAlpha = 1;
 }

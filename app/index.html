@@ -12,12 +12,13 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head><body>
 <canvas id="c" aria-label="A Swedish backyard with a slingshot"></canvas>
 <div id="hud"><b id="height">0.0 m</b><span id="best"></span></div>
 <div id="info"><div id="streak" hidden></div><p id="hint">Drag down anywhere, then let go<br>when the arrow is in the middle</p>
 <dl id="result" hidden><div><dt>Pull</dt><dd id="r-pull"></dd></div><div><dt>Aim</dt><dd id="r-aim"></dd></div><div><dt>Timing</dt><dd id="r-timing"></dd></div></dl></div>
+<div id="loot" hidden><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><g fill="#d18a10"><rect x="-2.2" y="-10.5" width="4.4" height="21" rx="1.4" id="kugg"/><use href="#kugg" transform="rotate(45)"/><use href="#kugg" transform="rotate(90)"/><use href="#kugg" transform="rotate(135)"/></g><circle r="7.6" fill="#ffc933"/><circle r="3" fill="#7a4a2b"/></svg><span id="loot-n">0</span></div>
 <button id="gear" aria-label="Settings"><svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#fff"><circle r="7.6"/><g id="tooth"><rect x="-2.3" y="-11" width="4.6" height="22" rx="1.3"/></g><use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/></g><circle r="3.3" fill="#23233f"/></svg></button>
 <div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div>
 <h2>Settings</h2>
@@ -27,17 +28,18 @@
 <button id="set-ok">Done</button>
 </div></div>
 <!-- Numret höjs av tools/version.js. Versionskollen läser den här raden på nätet, så den måste ligga i index.html -->
-<script>const VERSION=7,BUILT='27 Dec 2026, 00:41';</script>
-<script src="js/draw.js?v=7"></script>
-<script src="js/save.js?v=7"></script>
-<script src="js/sound.js?v=7"></script>
-<script src="js/shot.js?v=7"></script>
-<script src="js/flight.js?v=7"></script>
-<script src="js/gnome.js?v=7"></script>
-<script src="js/meter.js?v=7"></script>
-<script src="js/hud.js?v=7"></script>
-<script src="js/world.js?v=7"></script>
-<script src="js/yard.js?v=7"></script>
-<script src="js/settings.js?v=7"></script>
-<script src="js/main.js?v=7"></script>
+<script>const VERSION=8,BUILT='27 Dec 2026, 00:46';</script>
+<script src="js/draw.js?v=8"></script>
+<script src="js/save.js?v=8"></script>
+<script src="js/sound.js?v=8"></script>
+<script src="js/shot.js?v=8"></script>
+<script src="js/flight.js?v=8"></script>
+<script src="js/magpie.js?v=8"></script>
+<script src="js/gnome.js?v=8"></script>
+<script src="js/meter.js?v=8"></script>
+<script src="js/hud.js?v=8"></script>
+<script src="js/world.js?v=8"></script>
+<script src="js/yard.js?v=8"></script>
+<script src="js/settings.js?v=8"></script>
+<script src="js/main.js?v=8"></script>
 </body></html>
