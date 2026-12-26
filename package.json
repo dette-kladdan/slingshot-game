@@ -1,0 +1,6 @@
+{
+  "name": "slingshot-game",
+  "private": true,
+  "scripts": { "test": "bash tools/test.sh" },
+  "devDependencies": { "playwright": "*" }
+}
