@@ -5,6 +5,7 @@ function step(dt) { time += dt }
 function draw() {
   c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   world();
+  balloon();
   magpie();
   yard();
 }

@@ -102,6 +102,17 @@ function magpie() {
   c.restore();
 }
 
+// En röd ballong som svävar till vänster på himlen
+function balloon() {
+  const sway = calm ? 0 : Math.sin(time * .9), y = H * .21 + (cam - GROUND) * PX + (calm ? 0 : Math.sin(time * 1.3) * 7);
+  c.save();
+  c.translate(W * .27 - camX * PX + sway * 6, y); c.rotate(sway * .05);
+  c.strokeStyle = '#23233f'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, 38); c.quadraticCurveTo(-9 - sway * 4, 62, 2 - sway * 8, 88); c.stroke();
+  Q('#b52a22', [-5, 41], [0, 33], [5, 41]);
+  E(0, 0, 28, 34, '#e8473d'); E(-10, -13, 6, 10, '#ffffff88');
+  c.restore();
+}
+
 function yard() {
   for (const [x, h, dark] of [[-15.5, 17, 1], [12.5, 22.2, 1], [16, 15], [-20, 12], [-23, 19, 1], [-26, 14], [-31, 20, 1], [-35, 15], [26.5, 18, 1], [30, 13], [34, 21, 1]]) fir(x, h, dark);
   at(21.5, 0, barn);
