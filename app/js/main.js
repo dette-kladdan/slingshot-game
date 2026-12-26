@@ -18,6 +18,7 @@ function draw() {
   drawTicks();
   drawSpeed();
   drawBits();
+  drawRocket();
   flyingBall();
   nearClouds();
   drawTexts();

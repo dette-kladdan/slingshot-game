@@ -59,7 +59,26 @@ const start = require('./browser'), path = require('path'), url = require('url')
   }));
   for (const q of u) ok(Math.abs(q.top - q.mål) < q.mål * .01 && q.halv < q.upp * .25 && q.syns && q.sek < 14 && q.hem < 2.2 && q.best == 5 && q.cam[0] == -7 && q.cam[1] == 0 && q.cam[2] > .99 && (q.m < 100 || q.fart[.25] < 45 && q.fart[.5] < 25 && q.fart[.5] > 5), 'starkt skott: ' + JSON.stringify(q));
   if (process.argv[2]) console.log(u);
-  await p.evaluate(() => { setPower(SHOT.top); toSling() });
+  // Raketdutten: rätt håll, bra tajming lönar sig, att hålla inne ger bara en, och de tar slut
+  const k = await p.evaluate(() => {
+    const kör = (när, vänster) => {
+      setPower(100); letGo(); toSling(); shoot(1, 0, .5); let i = 0, n = 0, x = null;
+      for (; mode != 'land' && i < 3000; i++) { step(STEP); if (i % 9 == 0) draw(); if (mode == 'fly' && !P.bounced && när(n)) { const f = P.puffs; rocketTap(vänster); n += f - P.puffs; if (n == 1 && x === null) x = P.sx } }
+      return { top: P.top, n, x, sek: i / 60, landar: P.x };
+    };
+    const topp = () => P.vy > 0 && toTop() < .2, r = { inga: kör(() => false, true), rätt: kör(topp, true), höger: kör(topp, false), tidigt: kör(() => toTop() > 1.5, true), sent: kör(() => P.falling > .8, true) };
+    setPower(SHOT.top); toSling(); shoot(1, 0, .5); for (let i = 0; i < 20; i++) step(STEP); r.vanligt = canPuff(); while (mode != 'land') step(STEP); return r;
+  });
+  if (process.argv[2]) console.log(k);
+  ok(Math.abs(k.inga.top - 100) < .5 && Math.abs(k.rätt.top - 132) < 1 && k.rätt.n == 4, 'perfekta duttar: ' + JSON.stringify(k)); ok(k.rätt.x > 0 && k.höger.x < 0 && k.rätt.landar > 5 && k.höger.landar < -5, 'dutten puttar åt fel håll: ' + JSON.stringify(k));
+  ok(k.tidigt.top < 110 && k.sent.top < 110 && k.rätt.sek < 20, 'dåliga duttar ger för mycket: ' + JSON.stringify(k)); ok(!k.vanligt, 'den vanliga slangbellan har raketer');
+  await p.evaluate(() => { setPower(100); toSling(); shoot(1, 0, .5); while (mode != 'fly') step(STEP) }); await p.mouse.move(60, 400); await p.mouse.down();
+  ok(await p.evaluate(() => { for (let i = 0; i < 60; i++) step(STEP); return P.puffs == 3 && P.sx > 4.5 && !held && !finger }), 'att hålla inne ska ge en enda dutt och en längre sväng'); await p.mouse.up();
+  // Höjden är densamma om man duttar eller håller, men man kommer längre åt sidan. Släpper man slutar det svänga
+  const h = await p.evaluate(() => [0, 12, 999].map(n => { while (mode != 'land') step(STEP); toSling(); streak = 0; shoot(1, 0, .5); while (!(mode == 'fly' && P.vy > 0 && toTop() < .2)) step(STEP); rocketTap(true, 7); for (let i = 0; i < 60; i++) { if (i >= n) held = null; step(STEP) } return { x: P.x, fart: P.sx, top: (() => { while (mode != 'land') step(STEP); return P.top })() } }));
+  if (process.argv[2]) console.log(h);
+  ok(h[0].x + 1 < h[1].x && h[1].x + 1 < h[2].x && Math.abs(h[0].top - h[2].top) < .01, 'hålla in: ' + JSON.stringify(h));
+  await p.evaluate(() => { while (mode != 'land') step(STEP); setPower(SHOT.top); toSling() });
   // Man slipper vänta på honom: ett tryck laddar direkt
   await p.evaluate(() => { mode = 'land'; P.x = 5; P.y = BALL; for (let i = 0; i < 10; i++) step(STEP) }); await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200, 480);
   ok(await p.evaluate(() => { step(STEP); return mode == 'ready' && pullLen() > .9 && G.job == 'back' }), 'man måste vänta på tomten'); await p.evaluate(() => letGo()); await p.mouse.up();

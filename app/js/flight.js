@@ -8,7 +8,7 @@ const FLY = {
 };
 const riseTime = h => h <= 6 ? Math.sqrt(h / 6) : (h / 6) ** FLY.time;
 const GRAV = 12, BALL = .6, SNAP = .05;
-const P = { x: 0, y: REST, vx: 0, vy: 0, a: 0, spin: 0, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0 };
+const P = { x: 0, y: REST, vx: 0, vy: 0, a: 0, spin: 0, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0, sx: 0, puffs: 0, bounced: false };
 const best = () => TRIAL.on ? TRIAL.best : S.best;
 const texts = [], bits = [];
 
@@ -31,7 +31,7 @@ function launch() {
   const g = R ? 2 * h * Math.atan(q) ** 2 / (T * T * Math.log(1 + R)) : 2 * h / T / T, vy = R ? g * T * q / Math.atan(q) : g * T;
   // I sidled växer avståndet mycket långsammare än höjden, annars landar ett snett starkt skott i grannkommunen
   const wide = Math.tan(shot.angle) * 4 * Math.min(h, 6) * (Math.max(h, 6) / 6) ** .4;
-  Object.assign(P, { x: 0, y: REST, vy, vx: wide / T / (1 + lerp(1, FLY.fall, strong)), g, drag: R * g / vy / vy, jerk: 0, falling: 0, T, strong, spin: (Math.tan(shot.angle) * 9 || .8) });
+  Object.assign(P, { x: 0, y: REST, vy, vx: wide / T / (1 + lerp(1, FLY.fall, strong)), g, drag: R * g / vy / vy, jerk: 0, falling: 0, T, strong, sx: 0, bounced: false, puffs: TRIAL.on ? ROCKET.puffs : 0, spin: (Math.tan(shot.angle) * 9 || .8) });
   off = lerp(20, 10, strong);
   if (strong) { shake = Math.max(shake, .6 + strong); SOUND.boom(strong) }
   mode = 'fly'; wobble = 1;
@@ -63,17 +63,19 @@ function stepFlight(dt) {
       if (!up && !P.falling && P.strong) { const F = P.T * lerp(1, FLY.fall, P.strong); P.jerk = Math.max(0, 6 * (P.y - P.g * F * F / 2) / F ** 3) }
       if (!up) P.falling += d;
       const a = () => P.g + (up ? P.drag * P.vy * P.vy : P.jerk * P.falling);
-      P.vy -= a() * d / 2; P.x += P.vx * d; P.y += P.vy * d; P.vy -= a() * d / 2;
+      P.vy -= a() * d / 2; P.x += (P.vx + P.sx) * d; P.sx *= 1 - ROCKET.slow * d; P.y += P.vy * d; P.vy -= a() * d / 2;
     }
     P.a += P.spin * dt;
     P.top = Math.max(P.top, P.y - REST);
     if (!P.passed && best() > 0 && P.top > best()) { P.passed = true; say('New best!', P.x, P.y + 2.2, '#fff'); SOUND.best() }
     if (P.y <= BALL && P.vy < 0) {
+      P.bounced = true; P.sx *= .4;
       P.y = BALL; SOUND.land(-P.vy); puff(P.x, .1, 6, ['#c8e6a0', '#fff'], 4);
       if (P.strong && P.vy < -20) { shake = Math.min(1.4, -P.vy / 60); puff(P.x, .2, 18, ['#c8e6a0', '#fff', '#b98a55'], 9) }
       if (P.vy < -5) { P.vy = Math.min(5, P.vy * -.3); P.vx *= .5; P.spin *= .5; P.g = GRAV; P.strong = 0; P.drag = P.jerk = 0 } else land();
     }
   }
+  stepRocket(dt);
   stepGnome(dt);
   stepCamera(dt);
 }

@@ -38,6 +38,7 @@ const SOUND = {
   shot: q => { tone('triangle', [190 + 160 * q, 70], .22, .2); hiss('bandpass', 700 + 900 * q, 250, .16, .12 + .12 * q) },
   perfect: n => { tone('sine', [95, 45], .25, .3); [0, 4, 7].forEach((s, i) => tone('triangle', [523 * 2 ** ((s + Math.min(n - 1, 12)) / 12)], .22, .11, i * .06)) },
   land: v => { hiss('lowpass', 900, 160, .1, Math.min(.25, .05 + v * .015)); tone('sine', [150, 70], .08, .08) },
+  puff: q => { hiss('bandpass', 500 + 900 * q, 180, .18 + .16 * q, .12 + .2 * q); tone('triangle', [140 + 120 * q, 70], .16, .1 + .08 * q); if (q == 1) tone('triangle', [784, 1175], .14, .09, .03) },
   pick: () => tone('sine', [320, 620], .07, .08),
   load: () => { tone('triangle', [150, 240], .06, .09); tone('triangle', [240, 180], .07, .07, .06) },
   best: () => [660, 880, 1175].forEach((f, i) => tone('triangle', [f], .2, .11, i * .09)),

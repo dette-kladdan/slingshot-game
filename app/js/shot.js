@@ -37,7 +37,7 @@ let finger = null, charge = 0, ticks = 0;
 const pullLen = () => Math.hypot(pull.x, pull.y) / SHOT.maxPull;
 const pullAngle = () => Math.atan2(-pull.x, -pull.y); // 0 är rakt upp, plus är åt höger
 
-function letGo() { finger = null; pull.x = pull.y = 0; charge = 0; ticks = 0 }
+function letGo() { finger = held = null; pull.x = pull.y = 0; charge = 0; ticks = 0 }
 
 function dragTo(px, py) {
   const k = SHOT.drag / scale / PX;
@@ -50,6 +50,7 @@ function dragTo(px, py) {
 
 cv.onpointerdown = e => {
   audio();
+  if (mode == 'fly') { try { cv.setPointerCapture(e.pointerId) } catch {} return rocketTap(e.clientX < innerWidth / 2, e.pointerId) }
   if (finger || !e.isPrimary) return;
   if (mode == 'land') toSling();
   if (mode != 'ready') return;
@@ -58,6 +59,7 @@ cv.onpointerdown = e => {
 };
 cv.onpointermove = e => { if (finger?.id === e.pointerId) dragTo(e.clientX - finger.x, e.clientY - finger.y) };
 cv.onpointerup = e => {
+  if (held?.id === e.pointerId) held = null;
   if (finger?.id !== e.pointerId) return;
   dragTo(e.clientX - finger.x, e.clientY - finger.y);
   if (pullLen() < .15) return letGo(); // ångrade sig

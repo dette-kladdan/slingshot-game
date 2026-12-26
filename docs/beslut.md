@@ -14,7 +14,9 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
-- **27 dec 2026, inbromsningen:** version 9 kändes som konstant fart hela vägen upp. Inbromsningen ska vara mycket, mycket längre. Starka skott har nu luftmotstånd: hård smäll, tydlig broms och sedan en lång krypning mot toppen.
+- **27 dec 2026, raketdutten:** raketen puttar åt motsatt håll mot där den blåser. Trycker man till vänster åker man uppåt höger, trycker man till höger åker man uppåt vänster. En kort dutt svänger lite, och håller man kvar tummen svänger man mer, beroende på hur långt man behöver åka. Men höjden kommer bara från själva dutten, så att det aldrig går att hålla sig uppåt. Ägaren är inte säker på exakt hur det ska funka, så det här är en första version att känna på.
+- **27 dec 2026, hinna med:** ägaren undrar hur man ska hinna se vad man ska göra när det går så fort. Saker att träffa och samla ska därför ligga så att man hinner reagera: inget man måste svänga för medan smällen pågår.
+- **27 dec 2026, inbromsningen:** version 9 kändes som konstant fart hela vägen upp. Inbromsningen ska vara mycket, mycket längre. Starka skott har nu luftmotstånd: hård smäll, tydlig broms och sedan en lång krypning mot toppen. **Ägaren har provat version 10 och tycker att det känns bra.** Rör inte `FLY` utan att fråga.
 - **27 dec 2026, raketer och svängning:** det ska finnas raketer, och man ska kunna svänga lite. Raketen, svängningen, power-ups och andra roliga grejer går att uppgradera. Men man håller aldrig inne tummen: man **duttar och tajmar** raketen, och det är så man kommer högre. Exakt hur duttandet funkar är inte bestämt. (Ersätter förslaget i nytt-spel.md att raketerna bara puttar i sidled.)
 - **27 dec 2026, betalningen:** man får betalt efter hur högt man kommer och hur mycket saker man samlar på sig under rundan. Det är så spelet ska funka.
 - **27 dec 2026, skatan är borttagen som mål:** ägaren provade version 8. Det var inte roligt att träffa henne, troligen för att hon rörde sig. Lärdom: saker att träffa eller samla ska inte flyga fram och tillbaka. Hon flyger bara förbi som dekoration nu.
@@ -35,14 +37,15 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 10: skottet och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 11: skottet, raketdutten och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
 - Uppgraderingar finns inte än. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet.
+- Raketerna (`ROCKET` i `app/js/rocket.js`) är bara med på de starka slangbellorna i fuskmenyn. Fyra duttar per skott. En dutt är starkast precis innan bollen stannar i toppen och ger då 8 % av slangbellans styrka i extra höjd. En ring runt bollen krymper och blir grön när det är dags.
 - Vanliga skott på 6 m flyger precis som förut.
 
-**Väntar på ägarens tumme:** känns farten rätt med en stark slangbella?
+**Väntar på ägarens tumme:** är det kul att dutta raketen, och känns svängen rätt?
 
-**Att bestämma:** hur duttar och tajmar man raketen, hur svänger man, och vad samlar man på sig i luften? Sakerna ska inte flyga fram och tillbaka, det var därför skatan inte var rolig.
+**Att bestämma:** vad samlar man på sig och träffar i luften? Sakerna ska inte flyga fram och tillbaka, det var därför skatan inte var rolig.
 
 ## Idéer som inte är bestämda
 
