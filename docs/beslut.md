@@ -17,3 +17,7 @@ Version 4 är steg 1, bara skottet: dra, sikta, släpp, höjden, rekordet och sv
 Siffrorna är ett första förslag och ligger samlade i `SHOT` i `app/js/shot.js`: höjden är 6 m gånger drag, sikte och tajming. Sviten ger +6 % per skott utan tak. Perfekt är minst 95 % drag, högst 5 grader snett och pilen i det gröna fältet (cirka 80 ms).
 
 **Väntar på ägarens tumme:** är det kul att skjuta tjugo gånger i rad, bara för att slå sitt rekord? Bygg inget mer förrän svaret är ja. Ballongerna på himlen är bara dekoration.
+
+## Idéer som inte är bestämda
+
+- **Tomten som snickrar (ägarens idé, 27 dec 2026):** spelet kretsar kring slangbellan och tomten. Det är tomten som bygger på slangbellan. Han vill ha sällsynta grejer som finns på månen, olika planeter och liknande, så man måste försöka ta sig dit och hämta dem. Med dem uppgraderas tomtens verkstad, så att han blir bättre och bättre på att uppgradera slangbellan och det man skjuter iväg. Ägaren är inte säker än på hur spelet ska bli.
