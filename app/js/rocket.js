@@ -33,36 +33,46 @@ function stepRocket(dt) {
   SOUND.roar(held ? RK.fire : 0);
 }
 
-// Kastrullen som nissen sitter i när han har raket. Munstycket sitter på en räls runt den runda botten och glider dit tummen är.
-// Måtten är desamma som nissens. PAN.y är mitten på den runda botten
-const PAN = { y: 4, r: 18 };
-function nozzle(a) {
-  const hot = RK.heat, on = mode == 'fly' && RK.fire > .05;
-  c.save(); c.translate(0, PAN.y); c.rotate(-a + (hot > .6 && on && !calm ? Math.sin(time * 90) * .06 : 0));
-  if (on) {
-    const l = (34 + (calm ? 0 : Math.sin(time * 70) * 5 + Math.sin(time * 43) * 3)) * RK.fire;
-    c.fillStyle = rad(0, 38, 34, '#ffb13d88', '#ffb13d00'); c.fillRect(-34, 4, 68, 68);
-    D(lin(0, 28, 0, 30 + l, '#ffc933', '#ff7b2e', '#e8473d'), `M-7 27Q-10 ${32 + l * .4} 0 ${32 + l}Q10 ${32 + l * .4} 7 27Z`); D('#fff6d8', `M-3.6 27Q-5 ${30 + l * .25} 0 ${31 + l * .55}Q5 ${30 + l * .25} 3.6 27Z`);
-  }
-  outlined(() => {
-    D(lin(9, 0, -9, 0, '#c3cad9', '#93a0b2', '#6c7890'), 'M-5 21L5 21Q5.6 25 9 29.5Q0 32.4-9 29.5Q-5.6 25-5 21Z');
-    B(lin(9, 0, -9, 0, '#f0564a', '#d8392f', '#a92a23'), -8, 15.5, 16, 7.5, 2.4);
-  }, 1.3);
-  if (hot > .05) { c.globalAlpha = hot; D('#ff9d3a', 'M-5 22L5 22Q5.6 25 8.4 29Q0 31.6-8.4 29Q-5.6 25-5 22Z'); c.globalAlpha = 1 } // glöder när den är varm
-  for (const x of [-4.6, 4.6]) E(x, 19.2, 1.3, 1.3, '#ffe07a');
-  c.restore();
+// Kastrullen som nissen sitter i när han har raket. Under den sitter tre fasta utblås, och lågan flyttar sig mellan dem dit tummen är.
+// Måtten är desamma som nissens. PAN.y är mitten på den runda botten, och jets är utblåsens vinklar från rakt ner
+const PAN = { y: 4, r: 18, jets: [-.92, 0, .92] };
+// Hur mycket det sprutar ur ett utblås (0 till 1) när raketen pekar åt a. Mitt emellan två brinner det i båda
+function jetPower(jet, a) {
+  const last = PAN.jets[2], v = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -last, last);
+  return Math.max(0, 1 - Math.abs(v - jet) / last);
 }
-// Ritar f sittande i kastrullen. a är munstyckets vinkel
+function jets(a) {
+  const on = mode == 'fly' && RK.fire > .05, flick = calm ? 0 : Math.sin(time * 70) * 4 + Math.sin(time * 43) * 3;
+  if (on) for (const jet of PAN.jets) {
+    const k = jetPower(jet, a); if (k < .06) continue;
+    const q = Math.sqrt(k), l = (30 + flick) * RK.fire * (.35 + .65 * q), w = 9 * (.45 + .55 * q);
+    c.save(); c.translate(0, PAN.y); c.rotate(-jet); c.globalAlpha = q;
+    c.fillStyle = rad(0, 36, 30, '#ffb13d77', '#ffb13d00'); c.fillRect(-30, 6, 60, 60); c.globalAlpha = 1;
+    D(lin(0, 28, 0, 32 + l, '#ffc933', '#ff7b2e', '#e8473d'), `M${-w} 28Q${-w * 1.25} ${33 + l * .4} 0 ${33 + l}Q${w * 1.25} ${33 + l * .4} ${w} 28Z`); D('#fff6d8', `M${-w * .5} 28Q${-w * .7} ${31 + l * .25} 0 ${32 + l * .55}Q${w * .7} ${31 + l * .25} ${w * .5} 28Z`);
+    c.restore();
+  }
+  for (const jet of [PAN.jets[0], PAN.jets[2], 0]) {
+    c.save(); c.translate(0, PAN.y); c.rotate(-jet);
+    outlined(() => {
+      D(lin(10, 0, -10, 0, '#d3d9e6', '#93a0b2', '#667189'), 'M-5.5 20L5.5 20Q6 25.5 10.5 31Q0 34.6-10.5 31Q-6 25.5-5.5 20Z');
+      B(lin(8, 0, -8, 0, '#f0564a', '#d8392f', '#a92a23'), -7.5, 16.5, 15, 6, 2);
+    }, 1.3);
+    E(0, 31, 8, 1.9, '#3a3a5e');
+    const glow = RK.heat * (on ? .35 + .65 * jetPower(jet, a) : .8);
+    if (glow > .05) { c.globalAlpha = Math.min(1, glow); D('#ff9d3a', 'M-4.8 23.5L4.8 23.5Q6 27 9.6 30.8Q0 34-9.6 30.8Q-6 27-4.8 23.5Z'); c.globalAlpha = 1 } // glöder när den är varm
+    c.restore();
+  }
+}
+// Ritar f sittande i kastrullen. a är åt vilket håll det sprutar, från rakt ner
 let seated = false;
 function inPan(a, f) {
   const { y, r } = PAN, bowl = `M${-r} ${y}A${r} ${r} 0 0 0 ${r} ${y}Q0 ${y + 6} ${-r} ${y}Z`;
-  outlined(() => { L('#5a3322', 5.4, [r - 1, y + 2], [r + 17, y - 5]); L('#93a0b2', 4, [r - 2, y + 2.4], [r + 4, y - .1]) }, 1.3); L('#a8683c', 1.5, [r + 6, y - 2.2], [r + 16, y - 6]); E(r + 15.4, y - 4.6, 1, 1, INK); // skaftet
+  for (const d of [-1, 1]) { const ear = `M${d * (r - 1)} ${y + 2.4}Q${d * (r + 8)} ${y - 1.6} ${d * (r + 7.4)} ${y + 4}Q${d * (r + 6.6)} ${y + 8.4} ${d * (r - 2.4)} ${y + 8}`; ink = 1.3; DL('', 3.2, ear); ink = 0; DL(d > 0 ? '#6fa3e8' : '#2f62b4', 3.2, ear) } // två små öron
   outlined(() => E(0, y, r, 5, '#dfe6f2'), 1.4); E(0, y + .6, r - 2.4, 3.6, '#2b3a63');
   seated = true; f(); seated = false;
-  nozzle(a);
+  jets(a);
   outlined(() => D(rad(7, y + 4, 27, '#8fbdf5', '#3f7fd9', '#2a56a0'), bowl), 1.4);
   DL('#fffdf6', 3, `M${-r} ${y}Q0 ${y + 6} ${r} ${y}`);
-  const k = r - 3.2; DL('#1f4583', 2.6, `M${-k} ${y + 5}A${k} ${k} 0 0 0 ${k} ${y + 5}`); DL('#c3cad9', 1.3, `M${-k} ${y + 4.6}A${k} ${k} 0 0 0 ${k} ${y + 4.6}`); // rälsen
   DL('#ffffffb0', 2, `M${r - 6} ${y + 5.4}Q${r - 7} ${y + 9} ${r - 10} ${y + 11}`);
   for (const [px, py] of [[-9, 7], [-3, 10], [3, 7.4]]) E(px, y + py - 1, 1.1, 1.1, '#ffffffa0');
 }

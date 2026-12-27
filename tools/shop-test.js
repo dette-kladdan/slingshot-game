@@ -40,6 +40,9 @@ const start = require('./browser'), path = require('path'), url = require('url')
       if (visa) console.log(JSON.stringify(r)); ok(r.every(q => q.dutta > q.håll + q.power * .04 && q.dutta < q.power * 2 && q.sek < 40 && q.kvar == 0), 'raketen är övermäktig eller värdelös: ' + JSON.stringify(r)); ok(r[3].dutta < r[4].dutta && r[4].dutta < r[5].dutta, 'uppgraderingarna märks inte: ' + JSON.stringify(r));
     })(),
   ]);
+  // Lågan: rätt utblås brinner, och mitt emellan två brinner båda
+  const lp = await sida(390, 844), eld = await lp.evaluate(() => [-1.36, -.46, 0, .46, 1.36].map(a => PAN.jets.map(j => Math.round(jetPower(j, a) * 10)).join()));
+  ok(eld.join(' ') == '10,0,0 5,5,0 0,10,0 0,5,5 0,0,10', 'lågan sitter i fel utblås: ' + eld.join(' '));
   console.log(fel.length ? 'FEL: ' + fel.join('; ') : 'OK: verkstadstestet');
   await b.close(); process.exit(fel.length ? 1 : 0);
 })().catch(e => { console.log(e); process.exit(1) });

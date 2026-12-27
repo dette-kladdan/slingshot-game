@@ -14,6 +14,7 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, tre utblås:** kastrullen har två små öron på sidorna i stället för ett långt skaft. Raketen är **tre större, fasta utblås** (vänster, mitten, höger), och lågan flyttar sig mellan dem beroende på var tummen är. Det ersätter rälsen. Kraften och styrningen är oförändrade.
 - **27 dec 2026, nissens storlek och min:** han var oproportionerlig, för stor och alldeles för glad. Nu är han ungefär en tredjedel mindre, har mindre huvud och ser surmulen ut.
 - **27 dec 2026, kastrullen:** det såg konstigt ut med raketen rakt i röven på nissen. När han har köpt raketen sitter han i en **emaljkastrull**, och raketen är inbyggd: munstycket sitter på en räls runt den runda botten och glider dit tummen är. Styrningen är som förut.
 - **27 dec 2026, skjuta neråt (ägarens idé):** man ska även kunna dra slangbellan uppåt och skjuta ner nissen i backen. **Först blir det bara ett duns.** Så småningom ska man kunna gräva sig neråt och hitta mineraler och sådant i marken. Grävandet byggs när ägaren säger till. I version 16 drar man bandet uppåt, nissen slår runt och fastnar med huvudet i backen, och tomten drar loss honom. Det ger inga mynt och rör varken rekordet eller sviten.
@@ -52,7 +53,7 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 17: skott neråt, raketkastrullen, nytt utseende, nissen, skottet, raketen, mynt, ballonger och tomtens verkstad. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 18: skott neråt, raketkastrullen, nytt utseende, nissen, skottet, raketen, mynt, ballonger och tomtens verkstad. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
 - Uppgraderingarna och priserna ligger i `UPS` och lönen i `PAY` i `app/js/shop.js`. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet, mynten eller köpen. Där finns också 500 gratis mynt och att börja om.
 - Raketen (`ROCKET` i `app/js/rocket.js`) köps i verkstaden. De starka slangbellorna i fuskmenyn har alltid grundraketen.

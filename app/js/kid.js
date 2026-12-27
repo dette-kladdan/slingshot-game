@@ -67,7 +67,7 @@ function flyingKid() {
     const z = .4 + .6 / zoom; // lite större när kameran zoomar ut, så att man inte tappar bort honom
     if (k > .05) { c.globalAlpha = .5 * k; const d = Math.sign(P.vy); Q('#fff', [-11 * z, 0], [11 * z, 0], [0, d * (40 + 150 * k)]); c.globalAlpha = 1 }
     if (P.y < 14) { const q = 1 - P.y / 16; c.globalAlpha = .28 * q; E(0, (P.y + .1) * PX, 14 * q, 3.6 * q, INK); c.globalAlpha = 1 }
-    if (GEAR.rocket) c.translate(0, -12 * clamp(1 - (P.y - BALL) / 3, 0, 1) - (fly ? 0 : G.job == 'fetch' ? 0 : 3)); // kastrullen är djup, så han behöver sitta högre på marken
+    if (GEAR.rocket) c.translate(0, -15 * clamp(1 - (P.y - BALL) / 3, 0, 1) - (fly ? 0 : G.job == 'fetch' ? 0 : 3)); // kastrullen är djup, så han behöver sitta högre på marken
     c.scale(z * KID * (1 - .16 * k), z * KID * (1 + .22 * k)); c.rotate(kidAngle());
     if (!fly) return rider(() => kid(-.35, 'sur'));
     const back = P.face < 0, kick = calm ? 0 : time * (P.vy < 0 ? 22 : 8), wave = calm ? 0 : Math.sin(time * 26) * .22;
