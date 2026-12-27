@@ -50,14 +50,14 @@ function dragTo(px, py) {
 
 cv.onpointerdown = e => {
   audio();
-  if (mode == 'fly') { try { cv.setPointerCapture(e.pointerId) } catch {} return rocketTap(e.clientX < innerWidth / 2, e.pointerId) }
+  if (mode == 'fly') { try { cv.setPointerCapture(e.pointerId) } catch {} return rocketOn(e.clientX, e.pointerId) }
   if (finger || !e.isPrimary) return;
   if (mode == 'land') toSling();
   if (mode != 'ready') return;
   try { cv.setPointerCapture(e.pointerId) } catch {}
   finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
 };
-cv.onpointermove = e => { if (finger?.id === e.pointerId) dragTo(e.clientX - finger.x, e.clientY - finger.y) };
+cv.onpointermove = e => { if (held?.id === e.pointerId) held.x = e.clientX; if (finger?.id === e.pointerId) dragTo(e.clientX - finger.x, e.clientY - finger.y) };
 cv.onpointerup = e => {
   if (held?.id === e.pointerId) held = null;
   if (finger?.id !== e.pointerId) return;

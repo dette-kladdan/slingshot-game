@@ -39,7 +39,7 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, ballongerna, skatan |
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
 | `app/js/speed.js` | Fartkänslan: kameran, zoomen, fartstrecken och höjdstrecken |
-| `app/js/rocket.js` | Raketdutten (`ROCKET`): tajmingen, svängen och ringen |
+| `app/js/rocket.js` | Raketen under bollen (`ROCKET`): gasen, bränslet och värmen |
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
 | `app/js/gnome.js` | Tomten som hämtar bollen och laddar |
 | `app/js/meter.js` | Siktmätaren och siktprickarna |

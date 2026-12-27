@@ -8,13 +8,20 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 2. Bättre grejer är svårare att bemästra, till exempel snabbare pil eller mindre grönt fält.
 3. Det räcker inte att komma högt, det man samlar på vägen ska också spela roll. (Var från början "man måste träffa tomtens grejer", ändrat efter att skatan togs bort.)
 4. Varje ny plats ändrar skottet, till exempel vind bland molnen eller lägre tyngdkraft på månen.
-5. Aldrig någon motor att hålla inne, inte ens i rymden.
+5. Aldrig någon motor som man bara håller inne och flyger hur långt som helst med. Raketen gasar medan man håller in, men bränslet är litet och den blir svagare och törstigare ju varmare den blir.
 
 ## Besluten
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
-- **27 dec 2026, raketdutten:** raketen puttar åt motsatt håll mot där den blåser. Trycker man till vänster åker man uppåt höger, trycker man till höger åker man uppåt vänster. En kort dutt svänger lite, och håller man kvar tummen svänger man mer, beroende på hur långt man behöver åka. Men höjden kommer bara från själva dutten, så att det aldrig går att hålla sig uppåt. Ägaren är inte säker på exakt hur det ska funka, så det här är en första version att känna på.
+- **27 dec 2026, så hänger spelet ihop (ägarens beskrivning av loopen):**
+  - **Slangbellan** tar en till nya höjder: man skjuter upp sig till en position, och sedan börjar det roliga där.
+  - **Raketen** tar en vidare därifrån. Den, bränslet, kylningen och annat uppgraderas för att komma högre och högre.
+  - **Längst ner i början** kommer man inte högt. Där finns fåglar att skjuta sönder, mynt att plocka och kanske ballonger att studsa på.
+  - **Kanoner** kanske man kan skaffa, för att skjuta saker som kommer i vägen.
+  - **Ju högre man kommer desto fler nya grejer** dyker upp.
+- **27 dec 2026, raketen under bollen:** version 11 var inte som ägaren tänkte. I stället sitter **en raket på undersidan** av bollen och glider runt. Trycker man nere till vänster är raketen där, och **så länge man håller in gasar den**. Bollen skjuts åt andra hållet. Det ska **inte löna sig att hålla in** och bara åka uppåt. Den har en bränslemätare och en värmemätare. Ju längre man håller in desto varmare blir den, och då blir den **svagare och drar mer bränsle**. Uppmätt på 100 m: bästa duttandet ger cirka 37 m extra, att hålla in cirka 14 m. Röktestet kollar att duttar alltid ger mer höjd än att hålla in.
+- **27 dec 2026, raketdutten (version 11, gäller inte längre):** raketen puttar åt motsatt håll mot där den blåser. Trycker man till vänster åker man uppåt höger, trycker man till höger åker man uppåt vänster. En kort dutt svänger lite, och håller man kvar tummen svänger man mer, beroende på hur långt man behöver åka. Men höjden kommer bara från själva dutten, så att det aldrig går att hålla sig uppåt. Ägaren är inte säker på exakt hur det ska funka, så det här är en första version att känna på.
 - **27 dec 2026, hinna med:** ägaren undrar hur man ska hinna se vad man ska göra när det går så fort. Saker att träffa och samla ska därför ligga så att man hinner reagera: inget man måste svänga för medan smällen pågår.
 - **27 dec 2026, inbromsningen:** version 9 kändes som konstant fart hela vägen upp. Inbromsningen ska vara mycket, mycket längre. Starka skott har nu luftmotstånd: hård smäll, tydlig broms och sedan en lång krypning mot toppen. **Ägaren har provat version 10 och tycker att det känns bra.** Rör inte `FLY` utan att fråga.
 - **27 dec 2026, raketer och svängning:** det ska finnas raketer, och man ska kunna svänga lite. Raketen, svängningen, power-ups och andra roliga grejer går att uppgradera. Men man håller aldrig inne tummen: man **duttar och tajmar** raketen, och det är så man kommer högre. Exakt hur duttandet funkar är inte bestämt. (Ersätter förslaget i nytt-spel.md att raketerna bara puttar i sidled.)
@@ -37,13 +44,13 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 11: skottet, raketdutten och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 12: skottet, raketen och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
 - Uppgraderingar finns inte än. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet.
-- Raketerna (`ROCKET` i `app/js/rocket.js`) är bara med på de starka slangbellorna i fuskmenyn. Fyra duttar per skott. En dutt är starkast precis innan bollen stannar i toppen och ger då 8 % av slangbellans styrka i extra höjd. En ring runt bollen krymper och blir grön när det är dags.
+- Raketen (`ROCKET` i `app/js/rocket.js`) är bara med på de starka slangbellorna i fuskmenyn.
 - Vanliga skott på 6 m flyger precis som förut.
 
-**Väntar på ägarens tumme:** är det kul att dutta raketen, och känns svängen rätt?
+**Väntar på ägarens tumme:** är raketen som ägaren tänkte sig?
 
 **Att bestämma:** vad samlar man på sig och träffar i luften? Sakerna ska inte flyga fram och tillbaka, det var därför skatan inte var rolig.
 

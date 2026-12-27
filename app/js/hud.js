@@ -11,7 +11,7 @@ function hud() {
   $('best').textContent = (TRIAL.on ? `Test ${power} m  ` : '') + (best() > 0 ? 'Best ' + metres(best()) : '');
   $('streak').hidden = streak < 1;
   $('streak').textContent = streak < 2 ? 'Perfect shot!' : `${streak} perfect in a row  +${Math.round((streak - 1) * SHOT.streak * 100)}%`;
-  $('hint').hidden = !!shot; $('hint').innerHTML = TRIAL.on ? 'In the air: tap left or right when the ring<br>turns green. Hold to turn more' : 'Drag down anywhere, then let go<br>when the arrow is in the middle'; $('result').hidden = !shot;
+  $('hint').hidden = !!shot; $('hint').innerHTML = TRIAL.on ? 'In the air: hold below the ball to fire the rocket.<br>It pushes the other way. Too long and it overheats' : 'Drag down anywhere, then let go<br>when the arrow is in the middle'; $('result').hidden = !shot;
   if (shot) for (const k of ['pull', 'aim', 'timing']) { const e = $('r-' + k); e.textContent = pct(shot[k]); e.className = shot[k] >= .945 ? 'good' : shot[k] < .6 ? 'bad' : '' }
 }
 
