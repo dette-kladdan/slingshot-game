@@ -45,9 +45,5 @@ function drawRocket() {
     Q('#93a0b2', [-5, 22], [5, 22], [8, 29], [-8, 29]); // munstycket
     B('#fffdf6', -7, 9, 14, 14, 4); B(`rgb(${lerp(201, 255, hot) | 0},${lerp(53, 140, hot) | 0},${lerp(44, 40, hot) | 0})`, -7, 17, 14, 6, 2); // bandet glöder när den är varm
     c.restore();
-    // Bränslet överst och värmen under, ovanför bollen så att lågan inte skymmer dem
-    const y = -44 * z, w = 50, max = fuelFor(power); B('#23233f', -w / 2 - 4, y - 7, w + 8, 20, 7);
-    if (P.fuel > 0) B('#ffc933', -w / 2, y - 3, Math.max(6, w * P.fuel / max), 6, 3);
-    if (hot > .04) B(hot > .7 ? '#ff5a45' : '#ff9d8a', -w / 2, y + 5, Math.max(4, w * hot), 4, 2);
   });
 }

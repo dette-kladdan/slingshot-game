@@ -1,10 +1,10 @@
 // Fuskmenyn, bara för att prova. Tre snabba tryck högst upp till vänster när inställningarna är öppna. Tas bort före släpp
-const TRIAL = { on: false, best: 0 }; // provskott med en starkare slangbella rör aldrig det riktiga rekordet
+const TRIAL = { on: false, best: 0, coins: 0 }; // provskott med en starkare slangbella rör aldrig det riktiga rekordet
 let taps = [];
 const corner = e => e.clientX < 130 && e.clientY < 150;
 
 function setPower(m) {
-  power = m; TRIAL.on = m != SHOT.top; TRIAL.best = 0; streak = 0; shot = null;
+  power = m; TRIAL.on = m != SHOT.top; TRIAL.best = TRIAL.coins = 0; streak = 0; shot = null;
   for (const b of $('powers').children) b.setAttribute('aria-pressed', +b.dataset.m == m);
   if (mode != 'ready') toSling();
   hud();

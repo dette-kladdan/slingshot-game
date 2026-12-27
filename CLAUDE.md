@@ -36,12 +36,15 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/style.css` | Utseendet på knappar och menyer |
 | `app/js/draw.js` | Canvasen, kameran och rithjälparna `E` `Q` `B` `L` `at` |
 | `app/js/world.js` | Himlen, molnen, bergen, kullarna och skogen |
-| `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, ballongerna, skatan |
+| `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, skatan |
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
 | `app/js/speed.js` | Fartkänslan: kameran, zoomen, fartstrecken och höjdstrecken |
-| `app/js/rocket.js` | Raketen under bollen (`ROCKET`): gasen, bränslet och värmen |
+| `app/js/rocket.js` | Raketen under nissen (`ROCKET`): gasen, bränslet och värmen |
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
-| `app/js/gnome.js` | Tomten som hämtar bollen och laddar |
+| `app/js/kid.js` | Nissen som skjuts upp: utseendet, lutningen och volten |
+| `app/js/sky.js` | Mynten och ballongerna (`AIR`) |
+| `app/js/gauge.js` | Bränsle- och värmemätaren på sidan |
+| `app/js/gnome.js` | Tomten som hämtar nissen och laddar |
 | `app/js/meter.js` | Siktmätaren och siktprickarna |
 | `app/js/hud.js` | Höjden, rekordlinjen, resultatet och texterna |
 | `app/js/sound.js` | Ljuden och vibrationen |

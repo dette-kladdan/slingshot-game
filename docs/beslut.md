@@ -14,6 +14,9 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, tomten skjuter upp sin son (ägaren sa ja, "gör allting på en gång"):** pappersbollen är utbytt mot tomtens son, en liten tomtenisse. Tomten snickrar grejer åt nissen, så att han kommer högre och högre. Målet är att till slut hämta en hammare, eller något liknande, som har blivit glömd på månen.
+- **27 dec 2026, mynt och ballonger:** mynt att plocka och ballonger att studsa på. Allt hänger still och läggs ut på nytt inför varje skott. Längst ner ligger mynten på riktiga skottbanor, så att man kan sikta efter dem, och man väljer mellan höjd och mynt. En ballong puttar bara den som är långsammare än studsen och kan användas en gång. Mynten sparas men går inte att köpa något för än.
+- **27 dec 2026, mätarna:** bränslet och värmen sitter på skärmens högra sida, inte vid nissen, och ska vara snyggt gjorda.
 - **27 dec 2026, så hänger spelet ihop (ägarens beskrivning av loopen):**
   - **Slangbellan** tar en till nya höjder: man skjuter upp sig till en position, och sedan börjar det roliga där.
   - **Raketen** tar en vidare därifrån. Den, bränslet, kylningen och annat uppgraderas för att komma högre och högre.
@@ -44,18 +47,17 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 12: skottet, raketen och flygkänslan för starka skott. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 13: nissen, skottet, raketen, mynt och ballonger. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
 - Uppgraderingar finns inte än. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet.
 - Raketen (`ROCKET` i `app/js/rocket.js`) är bara med på de starka slangbellorna i fuskmenyn.
 - Vanliga skott på 6 m flyger precis som förut.
 
-**Väntar på ägarens tumme:** är raketen som ägaren tänkte sig?
+**Väntar på ägarens tumme:** är raketen som ägaren tänkte sig, är mynten och ballongerna kul, och är det lagom många?
 
-**Att bestämma:** vad samlar man på sig och träffar i luften? Sakerna ska inte flyga fram och tillbaka, det var därför skatan inte var rolig.
+**Att bestämma:** vad mynten köper och vad det kostar, och hur mycket höjden betalar. Sedan fåglar och kanoner. Saker i luften ska inte flyga fram och tillbaka, det var därför skatan inte var rolig.
 
 ## Idéer som inte är bestämda
 
 - **Tomten som snickrar (ägarens idé, 27 dec 2026):** spelet kretsar kring slangbellan och tomten. Det är tomten som bygger på slangbellan. Han vill ha sällsynta grejer som finns på månen, olika planeter och liknande, så man måste försöka ta sig dit och hämta dem. Med dem uppgraderas tomtens verkstad, så att han blir bättre och bättre på att uppgradera slangbellan och det man skjuter iväg. Ägaren är inte säker än på hur spelet ska bli.
 - **Bränsle av träffar (ägarens idé, 27 dec 2026):** kanske får man någon typ av bränsle av att träffa saker i luften, till exempel fåglar. Det man träffar ska ge någonting. Tolkning att prova: en träff ger en dutt till med raketen.
-- **Tomten skjuter upp sin son (ägarens idé, 27 dec 2026, lutar åt ja men inte bestämt):** i stället för en pappersboll skjuter tomten upp sin son, en liten tomtenisse. Tomten snickrar grejer till nissen, så att han kommer högre och högre. Målet är att till slut hämta en hammare, eller något liknande, som har blivit glömd på månen. Det skulle ge spelet ett slut och svara på frågan om målet. Påverkar: pappersbollen byts mot nissen, och tomten hämtar nissen efter varje skott i stället för bollen.

@@ -9,9 +9,8 @@ function draw() {
   if (shake && !calm) c.translate(Math.sin(time * 91) * 6 * shake, Math.cos(time * 77) * 6 * shake);
   world();
   magpie();
-  balloon(.47, .13, '#ffc933', '#d18a10', 2);
-  balloon(.27, .21, '#e8473d', '#b52a22');
   yard();
+  drawSky();
   drawBest();
   meter();
   aimDots();
@@ -19,10 +18,12 @@ function draw() {
   drawSpeed();
   drawBits();
   drawRocket();
-  flyingBall();
+  flyingKid();
   nearClouds();
   drawTexts();
   W = w0; H = h0;
+  c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  gauges();
   height();
 }
 
@@ -37,7 +38,7 @@ function frame(now) {
 
 addEventListener('resize', () => { size(); draw() });
 addEventListener('pagehide', save);
-size(); hud(); draw();
+size(); fillSky(); hud(); draw();
 requestAnimationFrame(t => { last = t; frame(t) });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && self === self.top)

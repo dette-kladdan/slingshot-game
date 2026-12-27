@@ -10,5 +10,9 @@ for (const f of code) {
 }
 for (const [, f] of html.matchAll(/(?:src|href)="((?:js\/|style)[^"?]*)/g)) if (!code.includes(f)) fel.push(f + ' finns inte');
 if (/snodden|['"]moon-/.test(fs.readFileSync(path.join(app, 'js/save.js'), 'utf8').replace(/\/\/.*/g, ''))) fel.push('sparnyckeln krockar med det gamla spelet');
+// Alla skript delar namn, så samma namn i två filer stoppar hela spelet
+const names = {};
+for (const f of code.filter(f => f.endsWith('.js'))) for (const [, line] of fs.readFileSync(path.join(app, f), 'utf8').matchAll(/^(?:const|let|function) +([^\n]*)/gm)) { const n = line.match(/^\w+/)?.[0]; if (n) (names[n] ??= []).push(f) }
+for (const n in names) if (names[n].length > 1) fel.push(n + ' finns i både ' + names[n].join(' och '));
 console.log(fel.length ? 'FEL: ' + fel.join('; ') : 'OK: alla filer med, version ' + v);
 process.exit(fel.length ? 1 : 0);

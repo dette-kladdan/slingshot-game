@@ -45,6 +45,8 @@ const SOUND = {
     if (!jet) { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; f.type = 'lowpass'; g.gain.value = 0; s.connect(f).connect(g).connect(ac.destination); s.start(); jet = { f, g } }
     jet.g.gain.setTargetAtTime(S.mute ? 0 : k * .3, ac.currentTime, .025); jet.f.frequency.setTargetAtTime(250 + 800 * k, ac.currentTime, .04);
   },
+  coin: n => { const k = 2 ** (Math.min(n - 1, 14) / 12); tone('triangle', [988 * k], .07, .08); tone('triangle', [1319 * k], .2, .09, .06) },
+  boing: () => { tone('triangle', [150, 620, 380], .28, .2); hiss('highpass', 1800, 5000, .06, .16) },
   pick: () => tone('sine', [320, 620], .07, .08),
   load: () => { tone('triangle', [150, 240], .06, .09); tone('triangle', [240, 180], .07, .07, .06) },
   best: () => [660, 880, 1175].forEach((f, i) => tone('triangle', [f], .2, .11, i * .09)),

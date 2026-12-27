@@ -8,7 +8,7 @@ const FLY = {
 };
 const riseTime = h => h <= 6 ? Math.sqrt(h / 6) : (h / 6) ** FLY.time;
 const GRAV = 12, BALL = .6, SNAP = .05;
-const P = { x: 0, y: REST, vx: 0, vy: 0, a: 0, spin: 0, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0, sx: 0, ax: 0, ay: 0, fuel: 0, rocket: false, bounced: false };
+const P = { x: 0, y: REST, vx: 0, vy: 0, lean: 0, flip: 0, turned: false, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0, sx: 0, ax: 0, ay: 0, fuel: 0, rocket: false, bounced: false };
 const best = () => TRIAL.on ? TRIAL.best : S.best;
 const texts = [], bits = [];
 
@@ -18,7 +18,7 @@ function puff(x, y, n, cols, v) { for (let i = 0; i < n; i++) { const a = Math.r
 function shoot(len, angle, n) {
   shot = { ...judge(len, angle, n, streak), n, at: time, angle, fromX: pull.x, fromY: pull.y };
   streak = shot.streak;
-  Object.assign(P, { x: pull.x, y: REST + pull.y, a: 0, top: 0, t: 0, passed: false });
+  Object.assign(P, { x: pull.x, y: REST + pull.y, top: 0, t: 0, passed: false });
   letGo(); mode = 'snap';
   SOUND.shot(shot.timing); buzz(shot.hit ? [30, 30, 50] : 15);
   if (shot.hit) { shake = 1; SOUND.perfect(Math.max(1, streak)) }
@@ -31,7 +31,7 @@ function launch() {
   const g = R ? 2 * h * Math.atan(q) ** 2 / (T * T * Math.log(1 + R)) : 2 * h / T / T, vy = R ? g * T * q / Math.atan(q) : g * T;
   // I sidled växer avståndet mycket långsammare än höjden, annars landar ett snett starkt skott i grannkommunen
   const wide = Math.tan(shot.angle) * 4 * Math.min(h, 6) * (Math.max(h, 6) / 6) ** .4;
-  Object.assign(P, { x: 0, y: REST, vy, vx: wide / T / (1 + lerp(1, FLY.fall, strong)), g, drag: R * g / vy / vy, jerk: 0, falling: 0, T, strong, sx: 0, ax: 0, ay: 0, bounced: false, rocket: TRIAL.on, fuel: TRIAL.on ? fuelFor(power) : 0, spin: (Math.tan(shot.angle) * 9 || .8) });
+  Object.assign(P, { x: 0, y: REST, vy, vx: wide / T / (1 + lerp(1, FLY.fall, strong)), g, drag: R * g / vy / vy, jerk: 0, falling: 0, T, strong, sx: 0, ax: 0, ay: 0, bounced: false, rocket: TRIAL.on, fuel: TRIAL.on ? fuelFor(power) : 0 });
   off = lerp(20, 10, strong);
   if (strong) { shake = Math.max(shake, .6 + strong); SOUND.boom(strong) }
   Object.assign(RK, { a: 0, heat: 0, fire: 0, told: false });
@@ -40,10 +40,11 @@ function launch() {
   else puff(0, REST, 5, ['#fff'], 4);
 }
 
-function toSling() { mode = 'ready'; Object.assign(P, { x: 0, y: REST, a: 0 }) }
+function toSling() { mode = 'ready'; P.x = 0; P.y = REST; fillSky() }
 
 function land() {
   mode = 'land'; P.t = 0;
+  if (caught) { say(`+${caught} coin${caught > 1 ? 's' : ''}`, P.x, P.y + 2.4, '#ffc933', 26, 1.4); save() }
   if (P.top > best()) { const b = Math.round(P.top * 100) / 100; if (TRIAL.on) TRIAL.best = b; else { S.best = b; save() } }
   hud();
 }
@@ -59,6 +60,7 @@ function stepFlight(dt) {
     if (k == 1) launch();
   } else if (mode == 'fly') {
     // Luftmotståndet bromsar bara på väg upp. Ner börjar det mjukt och drar sedan på mer och mer. Små delsteg gör höjden exakt
+    const y0 = P.y;
     for (let i = 0; i < 4; i++) {
       const d = dt / 4, up = P.vy > 0;
       if (!up && !P.falling && P.strong) { const F = P.T * lerp(1, FLY.fall, P.strong); P.jerk = Math.max(0, 6 * (P.y - P.g * F * F / 2) / F ** 3) }
@@ -67,17 +69,19 @@ function stepFlight(dt) {
       const a = () => P.g + (up ? P.drag * P.vy * P.vy : P.jerk * P.falling) - P.ay;
       P.vy -= a() * d / 2; P.x += (P.vx + P.sx) * d; P.sx += P.ax * d; P.sx *= 1 - ROCKET.slow * d; P.y += P.vy * d; P.vy -= a() * d / 2;
     }
-    P.a += P.spin * dt;
+    touchSky(y0);
     P.top = Math.max(P.top, P.y - REST);
     if (!P.passed && best() > 0 && P.top > best()) { P.passed = true; say('New best!', P.x, P.y + 2.2, '#fff'); SOUND.best() }
     if (P.y <= BALL && P.vy < 0) {
       P.bounced = true; P.sx *= .4; P.ax = P.ay = 0;
       P.y = BALL; SOUND.land(-P.vy); puff(P.x, .1, 6, ['#c8e6a0', '#fff'], 4);
       if (P.strong && P.vy < -20) { shake = Math.min(1.4, -P.vy / 60); puff(P.x, .2, 18, ['#c8e6a0', '#fff', '#b98a55'], 9) }
-      if (P.vy < -5) { P.vy = Math.min(5, P.vy * -.3); P.vx *= .5; P.spin *= .5; P.g = GRAV; P.strong = 0; P.drag = P.jerk = 0 } else land();
+      if (P.vy < -5) { P.vy = Math.min(5, P.vy * -.3); P.vx *= .5; P.g = GRAV; P.strong = 0; P.drag = P.jerk = 0 } else land();
     }
   }
+  skyAge += dt;
   stepRocket(dt);
+  stepKid(dt);
   stepGnome(dt);
   stepCamera(dt);
 }

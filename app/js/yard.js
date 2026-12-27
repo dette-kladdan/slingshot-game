@@ -73,12 +73,7 @@ function campfire() {
   for (const x of [-13, -5, 4, 13]) E(x, 1, 5, 3.6, x % 2 ? '#8d8a99' : '#a5a2b0');
 }
 
-// Grenklykan med ett rött gummiband, och pappersbollen som ligger och väntar
-function paperBall() {
-  Q('#fff', [-13, -4], [-7, -12], [2, -10], [8, -13], [14, -3], [11, 8], [2, 12], [-9, 10]);
-  Q('#d9dce6', [14, -3], [11, 8], [2, 12], [-9, 10], [3, 5]); Q('#eceef4', [-7, -12], [2, -10], [-2, -4]);
-  for (const x of [-4, 4]) E(x, -1, 1.7, 2.3, '#23233f');
-}
+// Grenklykan med ett rött gummiband, och nissen som sitter och väntar
 function sling() {
   // Bandet följer fingret, och dallrar tomt efter skottet
   const held = mode == 'ready' || mode == 'snap', wob = calm ? 0 : Math.sin(wobble * 34) * wobble * .7;
@@ -87,19 +82,9 @@ function sling() {
   L(wood, 10, [0, -30], [21, -62]); L(wood, 13, [0, 14], [0, -28], [-21, -62]);
   L('#a86f42', 4, [-3, 10], [-3, -27], [-22, -58]); L(wood, 9, [0, -28], [8, -42]);
   Q('#57a35a', [5, -22], [17, -29], [14, -19]);
-  if (held) { c.save(); c.translate(bx, by - 6); paperBall(); c.restore() }
+  if (held) { c.save(); c.translate(bx, by - 9); kid(.15 + pullLen() * .5, mode == 'snap' ? 'wow' : pullLen() > .6 ? 'rädd' : 'glad'); c.restore() }
   L('#e8473d', 4, [-20, -60], [bx - 7, by + 4]); L('#5a3322', 7, [bx - 7, by + 6], [bx + 7, by + 6]);
 }
-function flyingBall() {
-  if (mode != 'fly' && mode != 'land') return;
-  const k = mode == 'fly' && !calm ? P.strong * clamp(Math.abs(P.vy) / 110, 0, 1) : 0;
-  at(P.x, P.y, () => {
-    const z = .4 + .6 / zoom; // lite större när kameran zoomar ut, så att man inte tappar bort den
-    if (k > .05) { c.globalAlpha = .5 * k; const d = Math.sign(P.vy); Q('#fff', [-11 * z, 0], [11 * z, 0], [0, d * (40 + 150 * k)]); c.globalAlpha = 1 }
-    c.scale(z * (1 - .22 * k), z * (1 + .4 * k)); c.rotate(P.a * (1 - k)); paperBall();
-  });
-}
-
 // Skatan flyger förbi då och då, i lite olika höjd varje gång. Bara dekoration
 function magpie() {
   if (calm) return;
@@ -110,17 +95,6 @@ function magpie() {
   c.translate(x, H * (.3 + hash(n + 2) * .12) + Math.sin(time * 1.7) * 9 + (cam - GROUND) * PX);
   Q('#23233f', [-10, 0], [-28, -3], [-26, 4]); E(0, 0, 13, 8, '#23233f'); E(3, 3, 8, 5, '#fff'); E(12, -4, 6.5, 6.5, '#23233f');
   Q('#ffc933', [17, -6], [25, -3], [17, -1]); E(14, -5, 1.7, 1.7, '#fff'); Q('#3f5f9f', [-7, -2], [-3, -7 - f], [7, -2]);
-  c.restore();
-}
-
-// En ballong som svävar på himlen. px och py är platsen som andel av skärmen
-function balloon(px, py, col, dark, o = 0) {
-  const sway = calm ? 0 : Math.sin(time * .9 + o), y = H * py + (cam - GROUND) * PX + (calm ? 0 : Math.sin(time * 1.3 + o) * 7);
-  c.save();
-  c.translate(W * px - camX * PX + sway * 6, y); c.rotate(sway * .05);
-  c.strokeStyle = '#23233f'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, 38); c.quadraticCurveTo(-9 - sway * 4, 62, 2 - sway * 8, 88); c.stroke();
-  Q(dark, [-5, 41], [0, 33], [5, 41]);
-  E(0, 0, 28, 34, col); E(-10, -13, 6, 10, '#ffffff88');
   c.restore();
 }
 
