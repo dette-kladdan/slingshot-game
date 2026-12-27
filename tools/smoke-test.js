@@ -79,6 +79,13 @@ const start = require('./browser'), path = require('path'), url = require('url')
   const a2 = await p.evaluate(() => { for (let i = 0; i < 20; i++) step(STEP); return [RK.a, P.sx, P.fuel] }); await p.mouse.up(); const a3 = await p.evaluate(() => { for (let i = 0; i < 20; i++) step(STEP); return [!held, P.fuel] });
   ok(a1[0] < -.8 && a1[1] > 0 && a2[0] > .8 && a2[1] < a1[1] && a2[2] < a1[2] && a3[0] && a3[1] == a2[2], 'tummen styr inte raketen: ' + JSON.stringify([a1, a2, a3]));
   await p.evaluate(() => { while (mode != 'land') step(STEP); setPower(SHOT.top); toSling() });
+  // Neråt: drar man uppåt fastnar nissen i backen, tomten drar upp honom, och varken rekord, mynt eller svit ändras
+  const före = await p.evaluate(() => { window.FAST = 1; toSling(); streak = 3; holes.length = 0; return JSON.stringify([S.best, S.coins, streak]) });
+  for (const dx of [0, 90, -90]) {
+    await p.mouse.move(200, 500); await p.mouse.down(); await p.mouse.move(200 + dx, 250, { steps: 6 }); const uppe = await p.evaluate(() => { for (let i = 0; i < 20; i++) step(STEP); draw(); return [pull.y > 1, down()] }); await p.mouse.up();
+    const n = await p.evaluate(() => { let i = 0, dök = 0, slet = 0, max = 0; while (mode != 'ready' && i++ < 400) { step(STEP); draw(); if (mode == 'dive') dök++; if (G.job == 'tug') slet++; max = Math.max(max, P.y); if (P.stuck) window.X = P.x } return { sek: i / 60, dök, slet, x: X, max, nu: JSON.stringify([S.best, S.coins, streak]), mode, gropar: holes.length } });
+    ok(uppe.every(Boolean) && n.dök > 2 && n.slet > 10 && n.sek < 3 && n.nu == före && n.mode == 'ready' && Math.sign(Math.round(n.x)) == -Math.sign(dx) && Math.abs(n.x) < 4, 'skottet neråt: ' + JSON.stringify([dx, uppe, n, före]));
+  }
   // Mynt och ballonger: alla ligger inom räckhåll, ett siktat skott tar mynten, ballongen studsar en gång, och ett rakt skott når ändå exakt 6 meter
   const h = await p.evaluate(() => {
     const ut = { rakt: [], siktat: [], studs: [], utanför: 0, luft: 0 };

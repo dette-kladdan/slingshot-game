@@ -38,6 +38,9 @@ const SOUND = {
   shot: q => { tone('triangle', [190 + 160 * q, 70], .22, .2); hiss('bandpass', 700 + 900 * q, 250, .16, .12 + .12 * q) },
   perfect: n => { tone('sine', [95, 45], .25, .3); [0, 4, 7].forEach((s, i) => tone('triangle', [523 * 2 ** ((s + Math.min(n - 1, 12)) / 12)], .22, .11, i * .06)) },
   land: v => { hiss('lowpass', 900, 160, .1, Math.min(.25, .05 + v * .015)); tone('sine', [150, 70], .08, .08) },
+  thud: q => { tone('sine', [120, 34], .3 + .15 * q, .3 + .2 * q); hiss('lowpass', 700, 90, .28, .3 + .2 * q); tone('triangle', [260, 120], .08, .08) },
+  clang: () => { tone('triangle', [1240, 1180], .5, .1); tone('sine', [1870, 1840], .35, .06); tone('square', [620, 600], .08, .04) },
+  pop: () => { tone('sine', [180, 760], .09, .2); tone('sine', [500, 900], .07, .08, .08) },
   hot: () => { hiss('highpass', 3500, 900, .6, .22); tone('square', [220, 90], .22, .06) },
   // Raketen: dovt brus så länge den gasar. k är 0 till 1
   roar(k) {

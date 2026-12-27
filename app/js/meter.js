@@ -31,6 +31,7 @@ function meter() {
 function aimDots() {
   if (mode != 'ready' || pullLen() < .15) return;
   const a = pullAngle();
+  if (down()) { for (let i = 0; i < 4; i++) { const d = i * .8 + (calm ? 0 : wrap(time * 1.2, 1) * .8), k = 1 - i / 6; at(Math.tan(a) * (d + 1), REST - .5 - d, () => { E(0, 0, 5 * k + 1.4, 5 * k + 1.4, INK); E(0, 0, 5 * k, 5 * k, '#fff') }) } return }
   for (let i = 0; i < 6; i++) { const d = 3 + i * .75 + (calm ? 0 : wrap(time * 1.2, 1) * .75), k = 1 - (d - 3) / 5; at(Math.sin(a) * d, REST + pull.y * .4 + Math.cos(a) * d, () => { c.globalAlpha = Math.min(1, k * 1.3); E(0, 0, 5.4 * k + 1.4, 5.4 * k + 1.4, INK); E(0, 0, 5.4 * k, 5.4 * k, '#fff') }) }
   c.globalAlpha = 1;
 }

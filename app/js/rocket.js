@@ -33,22 +33,38 @@ function stepRocket(dt) {
   SOUND.roar(held ? RK.fire : 0);
 }
 
-function drawRocket() {
-  if (mode != 'fly' || !P.rocket) return;
-  const z = .4 + .6 / zoom, hot = RK.heat;
-  at(P.x, P.y, () => {
-    c.save(); c.scale(z * KID, z * KID); c.rotate(-RK.a + (hot > .6 && RK.fire && !calm ? Math.sin(time * 90) * .1 : 0)); // raketen pekar in mot nissens mage
-    if (RK.fire > .05) {
-      const l = (34 + (calm ? 0 : Math.sin(time * 70) * 5 + Math.sin(time * 43) * 3)) * RK.fire;
-      c.fillStyle = rad(0, 38, 34, '#ffb13d88', '#ffb13d00'); c.fillRect(-34, 4, 68, 68);
-      D(lin(0, 30, 0, 32 + l, '#ffc933', '#ff7b2e', '#e8473d'), `M-7 31Q-10 ${34 + l * .4} 0 ${34 + l}Q10 ${34 + l * .4} 7 31Z`); D('#fff6d8', `M-3.6 31Q-5 ${32 + l * .25} 0 ${33 + l * .55}Q5 ${32 + l * .25} 3.6 31Z`);
-    }
-    outlined(() => {
-      D('#a92a23', 'M-6 20L-12 29L-5 28Z'); D('#d8392f', 'M6 20L12 29L5 28Z');
-      Q('#6c7890', [-4.5, 26], [4.5, 26], [6.5, 31.5], [-6.5, 31.5]);
-      D(lin(7, 0, -7, 0, '#ffffff', '#fffdf6', '#c9cfdd'), 'M-6.5 13Q-7.5 21-5.5 27L5.5 27Q7.5 21 6.5 13Z');
-      B(`rgb(${lerp(216, 255, hot) | 0},${lerp(57, 150, hot) | 0},${lerp(47, 40, hot) | 0})`, -7, 21.5, 14, 4.6, 1.5); // bandet glöder när den är varm
-    }, 1.3);
-    c.restore();
-  });
+// Kastrullen som nissen sitter i när han har raket. Munstycket sitter på en räls runt den runda botten och glider dit tummen är.
+// Måtten är desamma som nissens. PAN.y är mitten på den runda botten
+const PAN = { y: 4, r: 18 };
+function nozzle(a) {
+  const hot = RK.heat, on = mode == 'fly' && RK.fire > .05;
+  c.save(); c.translate(0, PAN.y); c.rotate(-a + (hot > .6 && on && !calm ? Math.sin(time * 90) * .06 : 0));
+  if (on) {
+    const l = (34 + (calm ? 0 : Math.sin(time * 70) * 5 + Math.sin(time * 43) * 3)) * RK.fire;
+    c.fillStyle = rad(0, 38, 34, '#ffb13d88', '#ffb13d00'); c.fillRect(-34, 4, 68, 68);
+    D(lin(0, 28, 0, 30 + l, '#ffc933', '#ff7b2e', '#e8473d'), `M-7 27Q-10 ${32 + l * .4} 0 ${32 + l}Q10 ${32 + l * .4} 7 27Z`); D('#fff6d8', `M-3.6 27Q-5 ${30 + l * .25} 0 ${31 + l * .55}Q5 ${30 + l * .25} 3.6 27Z`);
+  }
+  outlined(() => {
+    D(lin(9, 0, -9, 0, '#c3cad9', '#93a0b2', '#6c7890'), 'M-5 21L5 21Q5.6 25 9 29.5Q0 32.4-9 29.5Q-5.6 25-5 21Z');
+    B(lin(9, 0, -9, 0, '#f0564a', '#d8392f', '#a92a23'), -8, 15.5, 16, 7.5, 2.4);
+  }, 1.3);
+  if (hot > .05) { c.globalAlpha = hot; D('#ff9d3a', 'M-5 22L5 22Q5.6 25 8.4 29Q0 31.6-8.4 29Q-5.6 25-5 22Z'); c.globalAlpha = 1 } // glöder när den är varm
+  for (const x of [-4.6, 4.6]) E(x, 19.2, 1.3, 1.3, '#ffe07a');
+  c.restore();
 }
+// Ritar f sittande i kastrullen. a är munstyckets vinkel
+let seated = false;
+function inPan(a, f) {
+  const { y, r } = PAN, bowl = `M${-r} ${y}A${r} ${r} 0 0 0 ${r} ${y}Q0 ${y + 6} ${-r} ${y}Z`;
+  outlined(() => { L('#5a3322', 5.4, [r - 1, y + 2], [r + 17, y - 5]); L('#93a0b2', 4, [r - 2, y + 2.4], [r + 4, y - .1]) }, 1.3); L('#a8683c', 1.5, [r + 6, y - 2.2], [r + 16, y - 6]); E(r + 15.4, y - 4.6, 1, 1, INK); // skaftet
+  outlined(() => E(0, y, r, 5, '#dfe6f2'), 1.4); E(0, y + .6, r - 2.4, 3.6, '#2b3a63');
+  seated = true; f(); seated = false;
+  nozzle(a);
+  outlined(() => D(rad(7, y + 4, 27, '#8fbdf5', '#3f7fd9', '#2a56a0'), bowl), 1.4);
+  DL('#fffdf6', 3, `M${-r} ${y}Q0 ${y + 6} ${r} ${y}`);
+  const k = r - 3.2; DL('#1f4583', 2.6, `M${-k} ${y + 5}A${k} ${k} 0 0 0 ${k} ${y + 5}`); DL('#c3cad9', 1.3, `M${-k} ${y + 4.6}A${k} ${k} 0 0 0 ${k} ${y + 4.6}`); // rälsen
+  DL('#ffffffb0', 2, `M${r - 6} ${y + 5.4}Q${r - 7} ${y + 9} ${r - 10} ${y + 11}`);
+  for (const [px, py] of [[-9, 7], [-3, 10], [3, 7.4]]) E(px, y + py - 1, 1.1, 1.1, '#ffffffa0');
+}
+// Nissen som han ser ut just nu: i kastrull om han har raket, annars som han är
+const rider = (f, a = 0) => GEAR.rocket ? inPan(a, () => outlined(f, 1.4)) : outlined(f, 1.4);

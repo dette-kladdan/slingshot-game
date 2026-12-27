@@ -14,7 +14,8 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
-- **27 dec 2026, skjuta neråt (ägarens idé):** man ska även kunna dra slangbellan uppåt och skjuta ner nissen i backen. **Först blir det bara ett duns.** Så småningom ska man kunna gräva sig neråt och hitta mineraler och sådant i marken. Grävandet byggs när ägaren säger till.
+- **27 dec 2026, kastrullen:** det såg konstigt ut med raketen rakt i röven på nissen. När han har köpt raketen sitter han i en **emaljkastrull**, och raketen är inbyggd: munstycket sitter på en räls runt den runda botten och glider dit tummen är. Styrningen är som förut.
+- **27 dec 2026, skjuta neråt (ägarens idé):** man ska även kunna dra slangbellan uppåt och skjuta ner nissen i backen. **Först blir det bara ett duns.** Så småningom ska man kunna gräva sig neråt och hitta mineraler och sådant i marken. Grävandet byggs när ägaren säger till. I version 16 drar man bandet uppåt, nissen slår runt och fastnar med huvudet i backen, och tomten drar loss honom. Det ger inga mynt och rör varken rekordet eller sviten.
 - **27 dec 2026, utseendet:** ägaren tyckte att allt såg konstigt ut och ville ha det mycket snyggare. Nissen sitter nu i slangbellan **med ryggen mot oss** och vänder sig om i toppen. Allt man rör vid har mörkblå kontur, ljuset kommer från solen till höger, och nissen, tomten och slangbellan är större. Färgerna, vindskyddet och den platta vektorstilen från nytt-spel.md är kvar.
 - **27 dec 2026, tomtens verkstad:** man får betalt för höjden (ett halvt mynt per meter) och för mynten man plockar, som är värda mer ju högre upp de hänger. I verkstaden köper man **slangbella** (22 nivåer, 20 % högre per nivå, 6 till 331 m), **raket**, **tank** och **kylning** (10 nivåer var). Tank och kylning kräver raket. En starkare raket blir varm fortare, så att den är svårare att använda och behöver kylning. Priserna är första förslag, inställda med en robot som spelar: första köpet efter cirka 2 skott, raketen efter cirka 20, 100 m efter cirka 35 minuter och allt köpt efter cirka 80 minuter. En människa är säkert långsammare.
 - **27 dec 2026, tomten skjuter upp sin son (ägaren sa ja, "gör allting på en gång"):** pappersbollen är utbytt mot tomtens son, en liten tomtenisse. Tomten snickrar grejer åt nissen, så att han kommer högre och högre. Målet är att till slut hämta en hammare, eller något liknande, som har blivit glömd på månen.
@@ -50,7 +51,7 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 15: nytt utseende, nissen, skottet, raketen, mynt, ballonger och tomtens verkstad. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 16: skott neråt, raketkastrullen, nytt utseende, nissen, skottet, raketen, mynt, ballonger och tomtens verkstad. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
 - Uppgraderingarna och priserna ligger i `UPS` och lönen i `PAY` i `app/js/shop.js`. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet, mynten eller köpen. Där finns också 500 gratis mynt och att börja om.
 - Raketen (`ROCKET` i `app/js/rocket.js`) köps i verkstaden. De starka slangbellorna i fuskmenyn har alltid grundraketen.

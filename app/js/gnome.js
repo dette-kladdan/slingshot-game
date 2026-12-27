@@ -15,8 +15,9 @@ function stepGnome(dt) {
   const job = (j, dir = G.dir) => { G.job = j; G.t = 0; G.dir = dir };
   if (mode == 'land') {
     if (G.job == 'home' || G.job == 'back') { job('fetch'); G.run = Math.max(RUN, Math.abs(P.x - G.x) / .6) }
-    if (G.job == 'fetch') { if (gnomeTo(P.x, G.run, dt)) { job('lift'); SOUND.pick() } }
-    else if (G.job == 'lift') { P.y = lerp(BALL, FEET + CARRY, Math.min(1, G.t / .12)); if (G.t >= .12) { job('carry'); G.run = Math.max(RUN, Math.abs(G.x) / .6) } }
+    if (G.job == 'fetch') { if (gnomeTo(P.x + (P.stuck ? 1.7 : 0), G.run, dt)) { P.stuck ? job('tug') : job('lift'); SOUND.pick() } }
+    else if (G.job == 'tug') { if (G.t >= DIVE.tug) { unstick(); job('lift') } }
+    else if (G.job == 'lift') { P.x = lerp(P.x, G.x, .35); P.y = lerp(BALL, FEET + CARRY, Math.min(1, G.t / .12)); if (G.t >= .12) { job('carry'); G.run = Math.max(RUN, Math.abs(G.x) / .6) } }
     else if (G.job == 'carry') { const there = gnomeTo(0, G.run, dt); P.x = G.x; if (there) job('load') }
     else if (G.job == 'load') { P.y = lerp(FEET + CARRY, REST + .3, Math.min(1, G.t / .1)); if (G.t >= .1) { SOUND.load(); toSling() } }
     return;

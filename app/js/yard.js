@@ -99,19 +99,22 @@ function sling() {
   // Bandet följer fingret, och dallrar tomt efter skottet
   const held = mode == 'ready' || mode == 'snap', wob = calm ? 0 : Math.sin(wobble * 34) * wobble * .7, pullK = clamp(pullLen(), 0, 1);
   const bx = (mode == 'snap' ? P.x : pull.x) * PX, by = -(mode == 'snap' ? P.y : REST + pull.y + (held ? 0 : wob)) * PX;
+  // Drar man uppåt slår han runt, så att han sitter med huvudet neråt. t är 1 som vanligt och -1 upp och ner
+  const v = held ? 1 - 2 * turn * turn * (3 - 2 * turn) : 1, t = Math.abs(v) < .12 ? .12 : v;
   const col = BANDS[bandNr()], z = KID * (1 + .12 * pullK), seat = held ? 15 : 0, half = held ? 17 : 13; // han kommer lite närmare oss när bandet dras
   E(0, 9, 30, 7, '#23233f33'); fork();
   if (held) {
     c.globalAlpha = .22; E(bx, 14, 24, 6, INK); c.globalAlpha = 1;
     // Händerna håller i bandet, en bit upp från lappen
-    const hand = d => [(d * lerp(half, TIP[0], .42) - bx * .42) / z, (lerp(by + seat, TIP[1], .42) - by) / z];
-    c.save(); c.translate(bx, by); c.scale(z, z); outlined(() => kidBack([hand(-1), hand(1)], mode == 'snap' ? .8 : 0), 1.4); c.restore();
+    const hand = d => [(d * lerp(half, TIP[0], .42) - bx * .42) / z, (lerp(by + seat * t, TIP[1], .42) - by) / z / t];
+    c.save(); c.translate(bx, by); c.scale(z, z * t); rider(() => kidBack([hand(-1), hand(1)], mode == 'snap' ? .8 : 0)); c.restore();
   }
-  const band = (k, w, dx = 0) => { for (const d of [-1, 1]) { const x0 = d * TIP[0] + dx, x1 = bx + d * half + dx, y1 = by + seat, sag = held ? 7 * (1 - pullK) : 5; DL(k, w, `M${x0} ${TIP[1] + 5}Q${(x0 + x1) / 2} ${(TIP[1] + y1) / 2 + sag} ${x1} ${y1}`) } };
+  const band = (k, w, dx = 0) => { for (const d of [-1, 1]) { const x0 = d * TIP[0] + dx, x1 = bx + d * half + dx, y1 = by + seat * t, sag = held ? 7 * (1 - pullK) : 5; DL(k, w, `M${x0} ${TIP[1] + 5}Q${(x0 + x1) / 2} ${(TIP[1] + y1) / 2 + sag} ${x1} ${y1}`) } };
   outlined(() => { band(col, lerp(6.4, 4.8, pullK)); for (const d of [-1, 1]) B(col, d * TIP[0] - 8, TIP[1] + 2, 16, 6.5, 3) }, 1.4); band('#ffffff66', 1.4, 1);
-  const y = by + seat, leather = `M${bx - half - 3} ${y - 5}Q${bx} ${y + 1} ${bx + half + 3} ${y - 5}Q${bx + half + 3} ${y + 7} ${bx + half * .55} ${y + 10}Q${bx} ${y + 13} ${bx - half * .55} ${y + 10}Q${bx - half - 3} ${y + 7} ${bx - half - 3} ${y - 5}Z`;
+  c.save(); c.translate(0, by); c.scale(1, t);
+  const y = seat, leather = `M${bx - half - 3} ${y - 5}Q${bx} ${y + 1} ${bx + half + 3} ${y - 5}Q${bx + half + 3} ${y + 7} ${bx + half * .55} ${y + 10}Q${bx} ${y + 13} ${bx - half * .55} ${y + 10}Q${bx - half - 3} ${y + 7} ${bx - half - 3} ${y - 5}Z`;
   outlined(() => D(lin(bx + half, y - 5, bx - half, y + 12, '#a8683c', '#84492a', '#5a3020'), leather), 1.5);
-  c.setLineDash([3, 3.4]); DL('#e8bd84', 1.3, `M${bx - half + 1} ${y - 1}Q${bx} ${y + 4.6} ${bx + half - 1} ${y - 1}M${bx - half * .5} ${y + 7}Q${bx} ${y + 9.6} ${bx + half * .5} ${y + 7}`); c.setLineDash([]);
+  c.setLineDash([3, 3.4]); DL('#e8bd84', 1.3, `M${bx - half + 1} ${y - 1}Q${bx} ${y + 4.6} ${bx + half - 1} ${y - 1}M${bx - half * .5} ${y + 7}Q${bx} ${y + 9.6} ${bx + half * .5} ${y + 7}`); c.setLineDash([]); c.restore();
 }
 
 // Skatan flyger förbi då och då, i lite olika höjd varje gång. Bara dekoration
@@ -161,7 +164,7 @@ function yard() {
   at(-12.2, 0, appleTree);
   at(6.8, 0, flagpole);
   fence();
-  if (cam < 8) ground();
+  if (cam < 8) { ground(); drawHoles() }
   at(-5.9, -.35, () => { c.scale(1.18, 1.18); shelter() });
   at(-3.1, -.5, campfire);
   if (G.job == 'home') drawGnome();

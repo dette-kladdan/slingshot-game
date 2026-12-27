@@ -35,14 +35,15 @@ function judge(pull, angle, n, streak) {
 const pull = { x: 0, y: 0 };
 let finger = null, charge = 0, ticks = 0;
 const pullLen = () => Math.hypot(pull.x, pull.y) / SHOT.maxPull;
-const pullAngle = () => Math.atan2(-pull.x, -pull.y); // 0 är rakt upp, plus är åt höger
+const pullAngle = () => Math.atan2(-pull.x, Math.abs(pull.y)); // 0 är rakt upp (eller rakt ner, om man drar uppåt), plus är åt höger
+const down = () => pull.y > 0; // drar man bandet uppåt åker nissen neråt
 
 function letGo() { finger = held = null; pull.x = pull.y = 0; charge = 0; ticks = 0 }
 
 function dragTo(px, py) {
   const k = SHOT.drag / scale / PX;
-  let y = -Math.max(0, py * k), x = px * k;
-  x = Math.max(y * .8, Math.min(-y * .8, x)); // högst cirka 39 grader åt sidan
+  let y = -py * k, x = px * k; const side = Math.abs(y) * .8;
+  x = clamp(x, -side, side); // högst cirka 39 grader åt sidan
   const l = Math.hypot(x, y), m = l > SHOT.maxPull ? SHOT.maxPull / l : 1;
   pull.x = x * m; pull.y = y * m;
   const t = Math.floor(pullLen() * 6); if (t > ticks) SOUND.stretch(t / 6); ticks = t;
@@ -63,7 +64,7 @@ cv.onpointerup = e => {
   if (finger?.id !== e.pointerId) return;
   dragTo(e.clientX - finger.x, e.clientY - finger.y);
   if (pullLen() < .15) return letGo(); // ångrade sig
-  shoot(pullLen(), pullAngle(), needle(charge));
+  shoot(pullLen(), pullAngle(), needle(charge), down());
 };
 cv.onpointercancel = letGo;
 addEventListener('blur', letGo);

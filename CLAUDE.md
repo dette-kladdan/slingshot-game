@@ -39,12 +39,13 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, skatan |
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
 | `app/js/speed.js` | Fartkänslan: kameran, zoomen, fartstrecken och höjdstrecken |
-| `app/js/rocket.js` | Raketen under nissen (`ROCKET`): gasen, bränslet och värmen |
+| `app/js/rocket.js` | Raketen under nissen (`ROCKET`): gasen, bränslet, värmen och kastrullen han sitter i (`PAN`) |
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
 | `app/js/kid.js` | Nissen som skjuts upp: utseendet, lutningen och volten |
 | `app/js/sky.js` | Mynten och ballongerna (`AIR`) |
 | `app/js/shop.js` | Tomtens verkstad: uppgraderingarna och priserna (`UPS`), lönen (`PAY`) och det man har på sig (`GEAR`) |
 | `app/js/gauge.js` | Bränsle- och värmemätaren på sidan |
+| `app/js/dive.js` | Skottet neråt (`DIVE`): dunsen, groparna och nissen som sitter fast |
 | `app/js/gnome.js` | Tomten som hämtar nissen och laddar |
 | `app/js/meter.js` | Siktmätaren och siktprickarna |
 | `app/js/hud.js` | Höjden, rekordlinjen, resultatet och texterna |

@@ -1,4 +1,4 @@
-// Flygningen: från släppet tills bollen ligger still. mode är ready, snap (bandet slungar), fly eller land
+// Flygningen: från släppet tills bollen ligger still. mode är ready, snap (bandet slungar), fly, dive (ner i backen) eller land
 let mode = 'ready', streak = 0, shot = null, shake = 0, wobble = 0;
 // Känslan i starka skott. Svaga skott (under 8 m) flyger bara med vanlig tyngdkraft, GRAV
 const FLY = {
@@ -8,16 +8,16 @@ const FLY = {
 };
 const riseTime = h => h <= 6 ? Math.sqrt(h / 6) : (h / 6) ** FLY.time;
 const GRAV = 12, BALL = .95, SNAP = .05;
-const P = { x: 0, y: REST, vx: 0, vy: 0, lean: 0, flip: 0, turned: false, seen: false, face: -1, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0, sx: 0, ax: 0, ay: 0, fuel: 0, rocket: false, bounced: false };
+const P = { x: 0, y: REST, vx: 0, vy: 0, lean: 0, flip: 0, turned: false, seen: false, face: -1, stuck: 0, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0, sx: 0, ax: 0, ay: 0, fuel: 0, rocket: false, bounced: false };
 const best = () => TRIAL.on ? TRIAL.best : S.best;
 const texts = [], bits = [];
 
 const say = (s, x, y, col, size = 30, l = 1.1) => texts.push({ s, x, y, col, size, l, t: 0 });
 function puff(x, y, n, cols, v) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, q = v * (.3 + Math.random() * .7); bits.push({ x, y, vx: Math.cos(a) * q, vy: Math.sin(a) * q, r: .1 + Math.random() * .18, t: 0, l: .35 + Math.random() * .4, col: cols[i % cols.length] }) } }
 
-function shoot(len, angle, n) {
+function shoot(len, angle, n, dive = false) {
   shot = { ...judge(len, angle, n, streak), n, at: time, angle, fromX: pull.x, fromY: pull.y };
-  streak = shot.streak;
+  if (dive) Object.assign(shot, { dive, height: 0 }); else streak = shot.streak; // skott neråt rör inte sviten
   Object.assign(P, { x: pull.x, y: REST + pull.y, top: 0, t: 0, passed: false });
   letGo(); mode = 'snap';
   SOUND.shot(shot.timing); buzz(shot.hit ? [30, 30, 50] : 15);
@@ -52,7 +52,7 @@ function launch() {
   else puff(0, REST, 5, ['#fff'], 4);
 }
 
-function toSling() { mode = 'ready'; P.x = 0; P.y = REST; fillSky(); hud() }
+function toSling() { mode = 'ready'; P.x = P.stuck = 0; P.y = REST; fillSky(); hud() }
 
 function land() {
   mode = 'land'; P.t = 0;
@@ -69,8 +69,9 @@ function stepFlight(dt) {
   P.t += dt;
   if (mode == 'snap') {
     const k = Math.min(1, P.t / SNAP); P.x = shot.fromX * (1 - k); P.y = REST + shot.fromY * (1 - k);
-    if (k == 1) launch();
-  } else if (mode == 'fly') {
+    if (k == 1) shot.dive ? startDive() : launch();
+  } else if (mode == 'dive') stepDive(dt);
+  else if (mode == 'fly') {
     // Luftmotståndet bromsar bara på väg upp. Ner börjar det mjukt och drar sedan på mer och mer. Små delsteg gör höjden exakt
     const y0 = P.y;
     for (let i = 0; i < 4; i++) {
@@ -94,6 +95,7 @@ function stepFlight(dt) {
   skyAge += dt;
   stepRocket(dt);
   stepKid(dt);
+  stepTurn(dt);
   stepGnome(dt);
   stepCamera(dt);
 }

@@ -3,7 +3,7 @@ const PAY = { height: .5, coin: 12 }; // mynt per meter man kom upp, och hur må
 const UPS = {
   // first och next: vad första nivån kostar, och hur många gånger dyrare nästa blir
   sling: { name: 'Slingshot', max: 22, first: 10, next: 1.34, grow: 1.2, info: l => `${metres(slingPower(l))} → ${metres(slingPower(l + 1))}`, full: l => metres(slingPower(l)) },
-  rocket: { name: 'Rocket', max: 10, first: 40, next: 1.55, start: 2.6, step: .3, hot: .05, info: l => l ? `+${l * 12}% → +${(l + 1) * 12}%` : 'Fire it in the air', full: l => `+${l * 12}%` },
+  rocket: { name: 'Rocket', max: 10, first: 40, next: 1.55, start: 2.6, step: .3, hot: .05, info: l => l ? `+${l * 12}% → +${(l + 1) * 12}%` : 'A pan with a rocket', full: l => `+${l * 12}%` },
   tank: { name: 'Fuel tank', max: 10, first: 45, next: 1.55, step: .1, needs: 'rocket', info: l => `+${l * 10}% → +${(l + 1) * 10}%`, full: l => `+${l * 10}%` },
   cool: { name: 'Cooling', max: 10, first: 35, next: 1.55, step: .12, needs: 'rocket', info: l => `+${l * 12}% → +${(l + 1) * 12}%`, full: l => `+${l * 12}%` },
 };
