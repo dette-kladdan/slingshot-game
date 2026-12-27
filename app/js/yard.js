@@ -74,6 +74,9 @@ function campfire() {
 }
 
 // Grenklykan med ett rött gummiband, och nissen som sitter och väntar
+// Bandet byter färg var fjärde nivå, så att man ser att slangbellan blir bättre
+const BANDS = ['#e8473d', '#f08a24', '#ffc933', '#57b85a', '#4f9fe0', '#9b6be0'];
+const bandNr = () => Math.min(BANDS.length - 1, Math.floor(S.up.sling / 4));
 function sling() {
   // Bandet följer fingret, och dallrar tomt efter skottet
   const held = mode == 'ready' || mode == 'snap', wob = calm ? 0 : Math.sin(wobble * 34) * wobble * .7;
@@ -83,7 +86,7 @@ function sling() {
   L('#a86f42', 4, [-3, 10], [-3, -27], [-22, -58]); L(wood, 9, [0, -28], [8, -42]);
   Q('#57a35a', [5, -22], [17, -29], [14, -19]);
   if (held) { c.save(); c.translate(bx, by - 9); kid(.15 + pullLen() * .5, mode == 'snap' ? 'wow' : pullLen() > .6 ? 'rädd' : 'glad'); c.restore() }
-  L('#e8473d', 4, [-20, -60], [bx - 7, by + 4]); L('#5a3322', 7, [bx - 7, by + 6], [bx + 7, by + 6]);
+  L(BANDS[bandNr()], 4, [-20, -60], [bx - 7, by + 4]); L('#5a3322', 7, [bx - 7, by + 6], [bx + 7, by + 6]);
 }
 // Skatan flyger förbi då och då, i lite olika höjd varje gång. Bara dekoration
 function magpie() {

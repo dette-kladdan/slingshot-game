@@ -4,12 +4,12 @@ let taps = [];
 const corner = e => e.clientX < 130 && e.clientY < 150;
 
 function setPower(m) {
-  power = m; TRIAL.on = m != SHOT.top; TRIAL.best = TRIAL.coins = 0; streak = 0; shot = null;
+  TRIAL.on = m != SHOT.top; power = m; TRIAL.best = TRIAL.coins = 0; streak = 0; shot = null;
   for (const b of $('powers').children) b.setAttribute('aria-pressed', +b.dataset.m == m);
-  if (mode != 'ready') toSling();
+  applyGear(); toSling();
   hud();
 }
-function cheat(open) { $('cheat').hidden = !open; if (open) { settings(false); $('wipe').textContent = 'Reset record' } }
+function cheat(open) { $('cheat').hidden = !open; if (open) { settings(false); $('wipe').textContent = 'Reset everything' } }
 
 $('set').addEventListener('pointerdown', e => {
   if (!corner(e)) return;
@@ -19,6 +19,7 @@ $('set').addEventListener('pointerdown', e => {
 $('powers').onclick = e => { const m = +e.target.dataset?.m; if (m) { setPower(m); cheat(false) } };
 $('wipe').onclick = () => {
   if ($('wipe').textContent != 'Tap again to reset') return $('wipe').textContent = 'Tap again to reset';
-  S.best = 0; save(); setPower(SHOT.top); cheat(false);
+  Object.assign(S, fresh(), { mute: S.mute }); save(); setPower(SHOT.top); cheat(false);
 };
+$('rich').onclick = () => { S.coins += 500; save(); hud(); cheat(false) };
 $('cheat-ok').onclick = () => cheat(false);

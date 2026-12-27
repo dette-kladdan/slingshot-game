@@ -46,6 +46,8 @@ const SOUND = {
     jet.g.gain.setTargetAtTime(S.mute ? 0 : k * .3, ac.currentTime, .025); jet.f.frequency.setTargetAtTime(250 + 800 * k, ac.currentTime, .04);
   },
   coin: n => { const k = 2 ** (Math.min(n - 1, 14) / 12); tone('triangle', [988 * k], .07, .08); tone('triangle', [1319 * k], .2, .09, .06) },
+  pay: () => [0, 1, 2, 3].forEach(i => tone('triangle', [1175 * 2 ** (i / 6)], .09, .06, i * .055)),
+  build: () => { for (const w of [0, .16]) { tone('square', [420, 180], .06, .09, w); tone('triangle', [1900, 1500], .12, .07, w) } [523, 784, 1047].forEach((f, i) => tone('triangle', [f], .2, .1, .34 + i * .07)) },
   boing: () => { tone('triangle', [150, 620, 380], .28, .2); hiss('highpass', 1800, 5000, .06, .16) },
   pick: () => tone('sine', [320, 620], .07, .08),
   load: () => { tone('triangle', [150, 240], .06, .09); tone('triangle', [240, 180], .07, .07, .06) },

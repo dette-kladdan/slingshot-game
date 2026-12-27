@@ -87,17 +87,17 @@ const start = require('./browser'), path = require('path'), url = require('url')
     for (let n = 0; n < 25; n++) {
       streak = 0; toSling(); ut.utanför += things.filter(o => Math.abs(o.x) > 8.4 || o.y < 1.5).length; ut.luft = things.length; ut.rakt.push(kör(0));
       streak = 0; toSling(); const b = things[4], [x1, x2] = [things[0], things[2]], a = (() => { let bäst = 0, d = 9; for (let g = 7; g < 14; g += .1) { const v = g * Math.PI / 180, x = Math.tan(v) * 2 * 6 * judge(1, v, .5, 0).aim; if (Math.abs(x - Math.abs(x2.x)) < d) { d = Math.abs(x - Math.abs(x2.x)); bäst = v } } return bäst * Math.sign(x2.x) })();
-      const innan = S.coins; kör(a); ut.siktat.push(S.coins - innan); ut.studs.push(b.got);
+      kör(a); ut.siktat.push(caught); ut.studs.push(b.got);
     }
-    ut.sparat = JSON.parse(localStorage.getItem(KEY)).coins == S.coins; const mina = S.coins;
+    ut.sparat = JSON.parse(localStorage.getItem(KEY)).coins == S.coins;
     // En ballong rakt under: studsen ger så många meter den ska, även på starka slangbellor
     ut.höjd = [6, 100, 300].map(m => { setPower(m); streak = 0; toSling(); things.length = 0; shoot(1, 0, .5); while (!(mode == 'fly' && P.vy < -3)) step(STEP); const o = { kind: 'balloon', x: P.x, y: P.y - 3, n: 0, col: BALLOONS[0], got: 0 }; things.push(o); while (!o.got && mode == 'fly') step(STEP); const y = P.y; let t = y; while (mode != 'land') { step(STEP); t = Math.max(t, P.y) } return [m, +(t - y).toFixed(2), +(AIR.bounce + AIR.bounceMore * m).toFixed(2)] });
-    TRIAL.coins = 0; things.length = 0; toSling(); things.push({ kind: 'coin', x: 0, y: 60, n: 0, got: 0 }); shoot(1, 0, .5); while (mode != 'land') step(STEP); ut.prov = [TRIAL.coins, S.coins == mina];
+    const mina = S.coins; TRIAL.coins = 0; setPower(100); toSling(); things.length = 0; things.push({ kind: 'coin', x: 0, y: 60, n: 0, got: 0 }); shoot(1, 0, .5); while (mode != 'land') step(STEP); ut.prov = [TRIAL.coins, S.coins == mina];
     setPower(SHOT.top); window.fillSky = () => { things.length = caught = 0 }; toSling(); return ut;
   });
   if (process.argv[2]) console.log(JSON.stringify(h));
   ok(h.utanför == 0 && h.luft > 50 && h.rakt.every(t => Math.abs(t - 6) < .05), 'sakerna i luften ligger fel: ' + JSON.stringify(h)); ok(h.siktat.every(n => n >= 4) && h.studs.every(Boolean) && h.sparat, 'siktade skott tar inte mynten: ' + JSON.stringify(h));
-  ok(h.höjd.every(([, a, b]) => Math.abs(a - b) < b * .06 + .1), 'studsen: ' + JSON.stringify(h.höjd)); ok(h.prov[0] >= 1 && h.prov[1], 'provskott rör de riktiga mynten: ' + h.prov);
+  ok(h.höjd.every(([, a, b]) => Math.abs(a - b) < b * .06 + .1), 'studsen: ' + JSON.stringify(h.höjd)); ok(h.prov[0] >= 50 && h.prov[1], 'provskott rör de riktiga mynten: ' + h.prov);
   // Man slipper vänta på honom: ett tryck laddar direkt
   await p.evaluate(() => { mode = 'land'; P.x = 5; P.y = BALL; for (let i = 0; i < 10; i++) step(STEP) }); await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(200, 480);
   ok(await p.evaluate(() => { step(STEP); return mode == 'ready' && pullLen() > .9 && G.job == 'back' }), 'man måste vänta på tomten'); await p.evaluate(() => letGo()); await p.mouse.up();

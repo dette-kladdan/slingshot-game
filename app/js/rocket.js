@@ -14,7 +14,7 @@ let held = null; // tummen som ligger på skärmen: { id, x }
 const RK = { a: 0, heat: 0, fire: 0, told: false }; // vinkel från rakt ner (plus är höger), värme och hur mycket det sprutar
 
 const canFire = () => mode == 'fly' && !P.bounced && P.fuel > 0;
-const fuelFor = m => ROCKET.fuel * riseTime(m) / riseTime(100);
+const fuelFor = m => GEAR.fuel * riseTime(m) / riseTime(100);
 function rocketOn(x, id = 0) { if (canFire()) { held = { id, x }; buzz(10) } }
 const ballX = () => innerWidth / 2 + (P.x - camX) * PX * scale * zoom;
 
@@ -24,12 +24,12 @@ function stepRocket(dt) {
   if (held) {
     const goal = clamp((held.x - ballX()) / (innerWidth * .38), -1, 1) * ROCKET.turn * Math.PI / 180;
     RK.a += (goal - RK.a) * Math.min(1, dt * 16);
-    const f = ROCKET.force * P.g * lerp(1, ROCKET.weak, RK.heat);
+    const f = GEAR.force * P.g * lerp(1, ROCKET.weak, RK.heat);
     P.ax = -Math.sin(RK.a) * f * ROCKET.side; P.ay = Math.cos(RK.a) * f;
-    P.fuel = Math.max(0, P.fuel - dt * lerp(1, ROCKET.thirst, RK.heat)); RK.heat = Math.min(1, RK.heat + dt / ROCKET.heat); RK.fire = lerp(1, .35, RK.heat);
+    P.fuel = Math.max(0, P.fuel - dt * lerp(1, ROCKET.thirst, RK.heat)); RK.heat = Math.min(1, RK.heat + dt / GEAR.heat); RK.fire = lerp(1, .35, RK.heat);
     for (let i = 0; i < 2; i++) { const s = RK.a + (Math.random() - .5) * .5, v = 9 + Math.random() * 9; bits.push({ x: P.x + Math.sin(RK.a) * 1.5, y: P.y - Math.cos(RK.a) * 1.5, vx: P.sx + Math.sin(s) * v, vy: P.vy * .6 - Math.cos(s) * v, r: .1 + Math.random() * .2, t: 0, l: .2 + Math.random() * .3, col: RK.heat > .8 ? ['#8d8a99', '#ff7b2e'][i] : ['#ffc933', '#ff7b2e'][i] }) }
     if (RK.heat >= 1 && !RK.told) { RK.told = true; say('Too hot!', P.x, P.y + 4.4, '#ff9d8a', 22, .9); SOUND.hot(); buzz([30, 30, 30]) }
-  } else { RK.heat = Math.max(0, RK.heat - dt / ROCKET.cool); if (RK.heat < .3) RK.told = false; RK.fire = Math.max(0, RK.fire - dt * 9) }
+  } else { RK.heat = Math.max(0, RK.heat - dt / GEAR.cool); if (RK.heat < .3) RK.told = false; RK.fire = Math.max(0, RK.fire - dt * 9) }
   SOUND.roar(held ? RK.fire : 0);
 }
 

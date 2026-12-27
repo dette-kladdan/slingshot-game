@@ -12,7 +12,8 @@ function hud() {
   $('coins').hidden = !purse(); $('coins').textContent = purse();
   $('streak').hidden = streak < 1;
   $('streak').textContent = streak < 2 ? 'Perfect shot!' : `${streak} perfect in a row  +${Math.round((streak - 1) * SHOT.streak * 100)}%`;
-  $('hint').hidden = !!shot; $('hint').innerHTML = TRIAL.on ? 'In the air: hold below him to fire the rocket.<br>He goes the other way. Too long and it overheats' : 'Drag down anywhere, then let go<br>when the arrow is in the middle'; $('result').hidden = !shot;
+  $('hint').hidden = !!shot; $('hint').innerHTML = GEAR.rocket ? 'In the air: hold below him to fire the rocket.<br>He goes the other way. Too long and it overheats' : 'Drag down anywhere, then let go<br>when the arrow is in the middle'; $('result').hidden = !shot;
+  const paid = shot && (mode == 'land' || mode == 'ready') && pay.height + pay.coins > 0; $('pay').hidden = !paid; if (paid) $('pay').textContent = `Height +${pay.height}` + (pay.coins ? `   Coins +${pay.coins}` : '');
   if (shot) for (const k of ['pull', 'aim', 'timing']) { const e = $('r-' + k); e.textContent = pct(shot[k]); e.className = shot[k] >= .945 ? 'good' : shot[k] < .6 ? 'bad' : '' }
 }
 

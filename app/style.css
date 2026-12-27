@@ -3,20 +3,20 @@
 [hidden]{display:none!important}
 html,body{height:100%;overscroll-behavior:none}
 body{margin:0;overflow:hidden;background:#4ab8d6;color:var(--ink);font:800 16px/1.35 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 h2,button{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400}
 button{border:0;color:inherit;cursor:pointer;font-size:18px;min-height:44px;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 
 #gear{position:fixed;top:calc(12px + var(--st));right:14px;width:44px;height:44px;padding:0;border-radius:22px;background:var(--ink);display:grid;place-items:center}
 
-#set,#cheat{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:center;padding:20px}
-#set>div,#cheat>div{width:100%;max-width:340px;background:var(--paper);border-radius:26px;padding:20px 18px;display:grid;gap:10px}
-#set h2,#cheat h2{margin:0;font-size:28px;line-height:1.05;text-align:center}
+#set,#cheat,#shop{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:center;padding:20px}
+#set>div,#cheat>div,#shop>div{width:100%;max-width:340px;background:var(--paper);border-radius:26px;padding:20px 18px;display:grid;gap:10px}
+#set h2,#cheat h2,#shop h2{margin:0;font-size:28px;line-height:1.05;text-align:center}
 #ver{margin:0;text-align:center;font-weight:700;color:#5d5b6b;min-height:4.05em}
-#set-up,#set-ok,#cheat-ok{height:54px;border-radius:18px;color:#fff}
+#set-up,#set-ok,#cheat-ok,#shop-ok{height:54px;border-radius:18px;color:#fff}
 #set-up{background:#2f8f5b;font-size:20px;box-shadow:0 4px 0 #1f6640}
-#set-ok,#cheat-ok{background:var(--red);font-size:22px;box-shadow:0 4px 0 #8d1f19;margin:4px 0}
+#set-ok,#cheat-ok,#shop-ok{background:var(--red);font-size:22px;box-shadow:0 4px 0 #8d1f19;margin:4px 0}
 
 #set [role=switch]{display:flex;justify-content:space-between;align-items:center;background:#dff1f3;border-radius:16px;padding:0 14px;height:56px;font-size:19px}
 #set i{width:56px;height:32px;border-radius:16px;background:#b9b6aa;position:relative}
@@ -28,7 +28,6 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 #height{display:block;font:400 clamp(28px,8.4vw,40px)/40px "Lilita One",sans-serif;white-space:nowrap}
 #best{display:block;font-size:16px;line-height:20px}
 #coins{display:block;font:400 21px/28px "Lilita One",sans-serif}
-#coins::before{content:"";display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#f0a81e;border:3px solid var(--sun);box-shadow:0 0 0 2px #a8660c;vertical-align:-2px;margin-left:2px}
 #info{position:fixed;inset:auto 0 0;padding:0 16px calc(22px + var(--sb));pointer-events:none;color:#fff;text-align:center;display:grid;gap:8px;justify-items:center}
 #hint{margin:0;font-size:17px;line-height:1.3;text-shadow:0 2px 0 #23233f99}
 #streak{background:var(--sun);color:var(--ink);border-radius:16px;padding:4px 14px;font:400 17px/1.4 "Lilita One",sans-serif;box-shadow:0 3px 0 #d18a10;white-space:pre}
@@ -44,4 +43,31 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 #powers button{height:62px;border-radius:16px;background:#dff1f3;box-shadow:0 3px 0 #b3d6da;font-size:22px;line-height:1.1}
 #powers small{display:block;font:700 13px Nunito,sans-serif;pointer-events:none}
 #powers [aria-pressed=true]{background:var(--sun);box-shadow:0 3px 0 #d18a10}
-#wipe{border-radius:16px;background:#e6e3d8;box-shadow:0 3px 0 #c4c0b1;margin-top:4px}
+#wipe,#rich{border-radius:16px;background:#e6e3d8;box-shadow:0 3px 0 #c4c0b1;margin-top:4px}
+
+#pay{background:var(--ink);border-radius:16px;padding:4px 14px;font:400 17px/1.4 "Lilita One",sans-serif;color:var(--sun);white-space:pre}
+
+#shop-open{position:fixed;right:14px;bottom:calc(126px + var(--sb));width:76px;height:76px;padding:4px 0 0;border-radius:22px;background:var(--red);box-shadow:0 4px 0 #8d1f19;color:#fff;font-size:14px;line-height:1.1;display:grid;justify-items:center;align-content:center;gap:3px}
+#shop-open.dot::after{content:"";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--sun);border:4px solid var(--ink);animation:dot .7s ease-in-out infinite alternate}
+@keyframes dot{to{transform:scale(1.2)}}
+#shop{padding:14px}
+#shop>div{max-height:100%;overflow-y:auto;padding:12px 14px 16px;gap:8px;touch-action:pan-y}
+#shop header{display:flex;align-items:center;justify-content:center;gap:14px}
+#shop header canvas{width:96px;height:88px;transform-origin:50% 100%}
+#shop header h2{text-align:left}
+#shop-coins{margin:4px 0 0;font:400 25px/30px "Lilita One",sans-serif}
+#shop [data-up]{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;background:#dff1f3;border-radius:16px;padding:8px 10px;min-height:66px}
+#shop [data-up] canvas{width:48px;height:48px}
+#shop b{font:400 19px/1.15 "Lilita One",sans-serif}
+#shop small{white-space:nowrap;margin-left:7px;font-size:14px;color:#5d5b6b}
+#shop [data-up] span{display:block;font-size:15px;line-height:1.25}
+#shop .locked{background:#eceae1}
+#shop .locked canvas{opacity:.35}
+#shop [data-up] button{min-width:80px;height:48px;padding:0 12px;border-radius:14px;background:#2f8f5b;box-shadow:0 3px 0 #1f6640;color:#fff;font-size:19px}
+#shop [data-up] button::before,.coin::before{content:"";display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#f0a81e;border:3px solid var(--sun);box-shadow:0 0 0 2px #a8660c;vertical-align:-2px}
+#shop [data-up] button:disabled{background:#c4c0b1;box-shadow:0 3px 0 #a9a596;color:#5d5b6b;cursor:default}
+.bang{animation:bang .3s 2}
+@keyframes bang{40%{transform:rotate(-7deg)}70%{transform:rotate(8deg) scale(1.05,.94)}}
+@media (max-height:640px){#shop header canvas{width:66px;height:60px}#shop [data-up]{min-height:58px;padding:5px 10px}}
+@media (prefers-reduced-motion:reduce){.bang,#shop-open.dot::after{animation:none}}
+@media (max-width:350px){#shop [data-up]{grid-template-columns:40px 1fr auto;gap:8px}#shop [data-up] canvas{width:40px;height:40px}#shop b{font-size:18px}#shop [data-up] button{min-width:74px;padding:0 9px;font-size:18px}}

@@ -43,6 +43,7 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
 | `app/js/kid.js` | Nissen som skjuts upp: utseendet, lutningen och volten |
 | `app/js/sky.js` | Mynten och ballongerna (`AIR`) |
+| `app/js/shop.js` | Tomtens verkstad: uppgraderingarna och priserna (`UPS`), lönen (`PAY`) och det man har på sig (`GEAR`) |
 | `app/js/gauge.js` | Bränsle- och värmemätaren på sidan |
 | `app/js/gnome.js` | Tomten som hämtar nissen och laddar |
 | `app/js/meter.js` | Siktmätaren och siktprickarna |
@@ -50,7 +51,7 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/js/sound.js` | Ljuden och vibrationen |
 | `app/js/save.js` | Sparfilen `S`, med eget versionsnummer och `upgrade()` för gamla sparfiler |
 | `app/js/settings.js` | Inställningarna och versionskollen |
-| `app/js/cheat.js` | Fuskmenyn med starkare slangbellor att prova |
+| `app/js/cheat.js` | Fuskmenyn: starkare slangbellor att prova, 500 mynt, och börja om |
 | `app/js/main.js` | Spelloopen med fast tidssteg |
 | `app/sw.js` | Start utan nät. En cache per version, så att gamla och nya filer aldrig blandas |
 | `tools/` | Versionen, testerna, utläggningen och ikonerna |

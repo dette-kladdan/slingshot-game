@@ -25,6 +25,7 @@ function draw() {
   c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   gauges();
   height();
+  shopButton();
 }
 
 let last = 0, left = 0;
@@ -38,7 +39,7 @@ function frame(now) {
 
 addEventListener('resize', () => { size(); draw() });
 addEventListener('pagehide', save);
-size(); fillSky(); hud(); draw();
+size(); applyGear(); fillSky(); hud(); draw();
 requestAnimationFrame(t => { last = t; frame(t) });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && self === self.top)

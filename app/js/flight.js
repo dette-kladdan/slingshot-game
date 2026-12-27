@@ -25,13 +25,25 @@ function shoot(len, angle, n) {
   hud();
 }
 
-function launch() {
-  const h = shot.height, T = riseTime(h), strong = clamp((h - 8) / 30, 0, 1), R = FLY.drag * strong, q = Math.sqrt(R);
-  // Tyngdkraft g och luftmotstånd drag * v², uträknade så att bollen når exakt h meter på exakt T sekunder
+// Hur ett skott på h meter flyger: tyngdkraft g och luftmotstånd drag * v², uträknade så att nissen når exakt h meter på exakt T sekunder
+function flightOf(h, angle) {
+  const T = riseTime(h), strong = clamp((h - 8) / 30, 0, 1), R = FLY.drag * strong, q = Math.sqrt(R);
   const g = R ? 2 * h * Math.atan(q) ** 2 / (T * T * Math.log(1 + R)) : 2 * h / T / T, vy = R ? g * T * q / Math.atan(q) : g * T;
   // I sidled växer avståndet mycket långsammare än höjden, annars landar ett snett starkt skott i grannkommunen
-  const wide = Math.tan(shot.angle) * 4 * Math.min(h, 6) * (Math.max(h, 6) / 6) ** .4;
-  Object.assign(P, { x: 0, y: REST, vy, vx: wide / T / (1 + lerp(1, FLY.fall, strong)), g, drag: R * g / vy / vy, jerk: 0, falling: 0, T, strong, sx: 0, ax: 0, ay: 0, bounced: false, rocket: TRIAL.on, fuel: TRIAL.on ? fuelFor(power) : 0 });
+  const wide = Math.tan(angle) * 4 * Math.min(h, 6) * (Math.max(h, 6) / 6) ** .4, fall = lerp(1, FLY.fall, strong);
+  return { T, strong, g, vy, vx: wide / T / (1 + fall), drag: R * g / vy / vy, fall };
+}
+// Var ett perfekt tajmat skott är någonstans. u är 0 i starten, 1 i toppen och sedan på väg ner. x räknas från slangbellan och y i meter
+function pathOf(angle) {
+  const h = power * judge(1, angle, .5, 0).aim, f = flightOf(h, angle), F = f.T * f.fall, d = 1 / 240, ys = [0];
+  for (let v = f.vy, y = 0; v > 0;) { v -= (f.g + f.drag * v * v) * d; y += v * d; ys.push(y) }
+  const jerk = Math.max(0, 6 * (h - f.g * F * F / 2) / F ** 3);
+  return u => { const t = (u - 1) * F; return u <= 1 ? [f.vx * f.T * u, ys[Math.round((ys.length - 1) * u)]] : [f.vx * (f.T + t), h - f.g * t * t / 2 - (f.strong ? jerk * t ** 3 / 6 : 0)] };
+}
+
+function launch() {
+  const { fall, ...f } = flightOf(shot.height, shot.angle), strong = f.strong;
+  Object.assign(P, { x: 0, y: REST, jerk: 0, falling: 0, sx: 0, ax: 0, ay: 0, bounced: false, rocket: GEAR.rocket, fuel: GEAR.rocket ? fuelFor(power) : 0 }, f);
   off = lerp(20, 10, strong);
   if (strong) { shake = Math.max(shake, .6 + strong); SOUND.boom(strong) }
   Object.assign(RK, { a: 0, heat: 0, fire: 0, told: false });
@@ -40,11 +52,11 @@ function launch() {
   else puff(0, REST, 5, ['#fff'], 4);
 }
 
-function toSling() { mode = 'ready'; P.x = 0; P.y = REST; fillSky() }
+function toSling() { mode = 'ready'; P.x = 0; P.y = REST; fillSky(); hud() }
 
 function land() {
   mode = 'land'; P.t = 0;
-  if (caught) { say(`+${caught} coin${caught > 1 ? 's' : ''}`, P.x, P.y + 2.4, '#ffc933', 26, 1.4); save() }
+  payday();
   if (P.top > best()) { const b = Math.round(P.top * 100) / 100; if (TRIAL.on) TRIAL.best = b; else { S.best = b; save() } }
   hud();
 }
