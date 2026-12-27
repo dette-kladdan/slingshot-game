@@ -34,7 +34,7 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 |---|---|
 | `app/index.html` | Sidan, knapparna och `VERSION` |
 | `app/style.css` | Utseendet på knappar och menyer |
-| `app/js/draw.js` | Canvasen, kameran och rithjälparna `E` `Q` `B` `L` `at` |
+| `app/js/draw.js` | Canvasen, kameran och rithjälparna `E` `Q` `B` `L` `D` `at`, konturen `outlined()` och `sprite()` för sådant som är tungt att rita |
 | `app/js/world.js` | Himlen, molnen, bergen, kullarna och skogen |
 | `app/js/yard.js` | Bakgården: slangbellan, tomten, flaggan, staketet, skatan |
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |

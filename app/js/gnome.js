@@ -1,5 +1,5 @@
 // Tomten: hämtar nissen efter varje skott och laddar slangbellan. Sedan strosar han hem
-const HOME = -6, RUN = 14, STROLL = 4, FEET = -.35, CARRY = 3.05;
+const HOME = -5.9, RUN = 14, STROLL = 4, FEET = -.35, CARRY = 4.15;
 const G = { x: HOME, job: 'home', w: 0, dir: 0, t: 0 };
 
 // Går mot x och säger till när han är framme
@@ -30,8 +30,8 @@ function stepGnome(dt) {
 function drawGnome() {
   at(G.x, FEET, () => {
     const walk = G.w > 0;
-    if (G.job != 'home') E(0, 2, 15, 3.5, '#23233f33');
-    c.translate(0, 1 - (walk && !calm ? Math.abs(Math.sin(G.w)) * 3 : 0)); c.scale(.92, .92);
-    gnome(walk ? G.w : 0, G.dir, G.job == 'lift' || G.job == 'carry' || G.job == 'load');
+    E(0, 4, 17, 4, '#23233f33');
+    c.translate(0, 1 - (walk && !calm ? Math.abs(Math.sin(G.w)) * 3 : 0)); c.scale(1.22, 1.22);
+    outlined(() => gnome(walk ? G.w : 0, G.dir, G.job == 'lift' || G.job == 'carry' || G.job == 'load'), 1.3);
   });
 }

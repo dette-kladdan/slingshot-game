@@ -68,7 +68,7 @@ function shop(on) {
 // Knappen syns bara när man inte drar eller flyger, och får en prick när det finns något man har råd med
 let btn = '';
 function shopButton() {
-  const on = !TRIAL.on && !finger && (mode == 'ready' || mode == 'land') && (!!shot || S.coins > 0 || S.best > 0), dot = on && Object.keys(UPS).some(canBuy), now = on + '' + dot;
+  const on = !TRIAL.on && !finger && mode == 'ready' && (!!shot || S.coins > 0 || S.best > 0), dot = on && Object.keys(UPS).some(canBuy), now = on + '' + dot;
   if (now == btn) return;
   btn = now; $('shop-open').hidden = !on; $('shop-open').classList.toggle('dot', dot);
 }

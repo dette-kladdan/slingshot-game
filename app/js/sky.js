@@ -9,7 +9,7 @@ const AIR = {
 };
 const things = []; // { kind, x, y, n, col, got } där y är mitten i världen
 let caught = 0, loot = 0, skyAge = 0;
-const BALLOONS = [['#e8473d', '#b52a22'], ['#ffc933', '#d18a10'], ['#4f9fe0', '#2f69b8'], ['#e77fb3', '#b8507f']];
+const BALLOONS = [['#e8473d', '#b52a22'], ['#ffc933', '#d18a10'], ['#3f7fd9', '#2a56a0'], ['#f08bb0', '#bd4f7c']];
 const purse = () => TRIAL.on ? TRIAL.coins : S.coins;
 
 function fillSky() {
@@ -20,7 +20,7 @@ function fillSky() {
     const at = pathOf(grader * Math.PI / 180); for (const u of us) { const [x, m] = at(u); put('coin', side * x, m) }
     if (balloon) { const [x, m] = at(balloon); put('balloon', side * x, m) }
   };
-  path(s, 8 + r() * 5, [.5, .75, 1, 1.25], 1.68); path(-s, 18 + r() * 6, [.6, .95, 1.3]);
+  path(s, 10 + r() * 4, [.6, 1, 1.42], 1.84); path(-s, 20 + r() * 5, [.62, 1.1, 1.5]);
   const low = things.map(o => o.y - REST), lo = Math.min(...low) - 2, hi = Math.max(...low) + 2;
   let side = r() < .5 ? -1 : 1;
   for (let m = AIR.first, i = 0; m < AIR.top; m += AIR.gap + m * AIR.more, i++, side *= r() < .75 ? -1 : 1) {
@@ -58,12 +58,18 @@ function drawSky() {
     at(o.x, o.y + (calm ? 0 : Math.sin(t * 1.8) * .1), () => {
       c.scale(pop, pop);
       if (o.kind == 'coin') {
-        const w = calm ? 1 : Math.max(.16, Math.abs(Math.cos(t * 2.2)));
-        E(0, 0, 11 * w + 1.5, 12.5, '#a8660c'); E(0, 0, 11 * w, 11, '#ffc933'); E(0, 0, 7.5 * w, 7.5, '#f0a81e'); if (w > .4) Q('#fff3b8', [0, -5.5], [3.6 * w, 0], [0, 5.5], [-3.6 * w, 0]);
+        // Alla gungar i takt, i en våg uppåt. dy är tjockleken som syns när myntet vrider sig
+        const v = calm ? 0 : Math.sin(time * 2.4 - o.y * .22) * 1.05, q = Math.cos(v), e = Math.sin(v) * 3.4;
+        E(e / 2, 0, 11.5 * q + Math.abs(e) / 2 + 1.8, 13.3, INK); E(e, 0, 11.5 * q, 11.5, '#c47a12'); E(0, 0, 11.5 * q, 11.5, lin(8, -10, -8, 10, '#ffe98a', '#ffc933', '#f0a01e'));
+        E(0, 0, 8.4 * q, 8.4, '#e08f16'); E(-.5 * q, .6, 7.8 * q, 7.8, '#ffc93f');
+        c.scale(q, 1); D('#b86a10', 'M-5 3.4Q-3-2 1.2-5.6Q3.4-6.6 3-4Q2.6-1 5 3.4Q0 5.4-5 3.4Z'); D('#fff3b8', 'M-4.6 2.4Q-2.6-2.8 1.4-6.2Q3-7 2.8-4.8Q2.4-1.8 4.6 2.4Q0 4.2-4.6 2.4Z'); // en liten tomteluva
+        DL('#ffffffcc', 1.6, 'M3-9.6Q7.6-7.8 9-3.6');
       } else {
         const [col, dark] = o.col, q = Math.sin(t);
-        c.rotate(q * .05); c.strokeStyle = '#23233f'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, 34); c.quadraticCurveTo(-7 - q * 4, 48, 2 - q * 6, 64); c.stroke();
-        Q(dark, [-5, 36], [0, 28], [5, 36]); E(0, 0, 25, 30, dark); E(-1.5, -1.5, 23, 28, col); E(-9, -12, 5.5, 9, '#ffffff99');
+        c.rotate(q * .06); DL('#ffffffcc', 1.6, `M0 36Q${-6 - q * 3} 46 0 54T${2 - q * 6} 74`);
+        const shape = 'M0 33C-14 27-26 12-26-4C-26-20-14-31 0-31C14-31 26-20 26-4C26 12 14 27 0 33Z';
+        outlined(() => { D(dark, 'M-5.5 39Q0 35 5.5 39L1.6 31L-1.6 31Z'); D(rad(9, -13, 48, '#ffffff', col, col, dark), shape) }, 1.7);
+        c.save(); c.rotate(.5); E(6, -19, 4.6, 8, '#ffffffd9'); c.restore(); E(16, -3, 1.9, 2.7, '#ffffffaa'); DL('#ffffff44', 3, 'M-19 4Q-15 17-6 23');
       }
     });
   }
