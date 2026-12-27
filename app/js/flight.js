@@ -7,7 +7,7 @@ const FLY = {
   fall: .55,  // så stor del av tiden upp som vägen ner tar
 };
 const riseTime = h => h <= 6 ? Math.sqrt(h / 6) : (h / 6) ** FLY.time;
-const GRAV = 12, BALL = .95, SNAP = .05;
+const GRAV = 12, BALL = .75, SNAP = .05;
 const P = { x: 0, y: REST, vx: 0, vy: 0, lean: 0, flip: 0, turned: false, seen: false, face: -1, stuck: 0, top: 0, t: 0, g: 12, drag: 0, jerk: 0, falling: 0, T: 1, strong: 0, sx: 0, ax: 0, ay: 0, fuel: 0, rocket: false, bounced: false };
 const best = () => TRIAL.on ? TRIAL.best : S.best;
 const texts = [], bits = [];

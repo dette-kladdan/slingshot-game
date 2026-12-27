@@ -18,7 +18,7 @@ function stepDive(dt) {
   if (P.y > DIVE.y) return;
   const q = shot.pull * shot.aim * shot.timing;
   P.y = DIVE.y; P.stuck = .25 + .75 * q; shake = .5 + q;
-  holes.push({ x: P.x, r: 15 + 11 * q }); if (holes.length > 6) holes.shift();
+  holes.push({ x: P.x, r: 11 + 8 * q }); if (holes.length > 6) holes.shift();
   puff(P.x, DIVE.y + .3, 10 + 16 * q | 0, ['#b98a55', '#e9c78c', '#7a5230', '#6cc065'], 7 + 8 * q);
   say(q > .9 ? 'THUD!' : 'Thud', P.x, 5.2, '#fff', 24 + 14 * q, 1.2); SOUND.thud(q); if (GEAR.rocket) SOUND.clang(); buzz(40 + 60 * q | 0);
   land();
@@ -38,7 +38,7 @@ function drawStuck() {
   at(P.x, DIVE.y, () => {
     c.save(); c.beginPath(); c.rect(-90, -160, 180, 162); c.clip();
     c.translate(tug * 2.5, (GEAR.rocket ? 3 : .6) * KID + deep * (1 - (G.job == 'tug' ? G.t / DIVE.tug * .6 : 0))); c.rotate(tug * .1 + wig); c.scale(KID, -KID * 1.25);
-    rider(() => kid(.1, 'glad', 0, calm ? 0 : time * 24)); c.restore();
-    const r = 17 + P.stuck * 9; D('#dcb478', `M${-r} 0Q${-r * .6} ${r * .26} 0 ${r * .3}T${r} 0Q${r * .9} ${r * .62} 0 ${r * .62}T${-r} 0Z`); D('#c0905a', `M${-r * .9} ${r * .3}Q0 ${r * .72} ${r * .9} ${r * .3}Q0 ${r * .9} ${-r * .9} ${r * .3}Z`);
+    rider(() => kid(.1, 'sur', 0, calm ? 0 : time * 24)); c.restore();
+    const r = 12 + P.stuck * 7; D('#dcb478', `M${-r} 0Q${-r * .6} ${r * .26} 0 ${r * .3}T${r} 0Q${r * .9} ${r * .62} 0 ${r * .62}T${-r} 0Z`); D('#c0905a', `M${-r * .9} ${r * .3}Q0 ${r * .72} ${r * .9} ${r * .3}Q0 ${r * .9} ${-r * .9} ${r * .3}Z`);
   });
 }

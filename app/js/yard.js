@@ -101,7 +101,7 @@ function sling() {
   const bx = (mode == 'snap' ? P.x : pull.x) * PX, by = -(mode == 'snap' ? P.y : REST + pull.y + (held ? 0 : wob)) * PX;
   // Drar man uppåt slår han runt, så att han sitter med huvudet neråt. t är 1 som vanligt och -1 upp och ner
   const v = held ? 1 - 2 * turn * turn * (3 - 2 * turn) : 1, t = Math.abs(v) < .12 ? .12 : v;
-  const col = BANDS[bandNr()], z = KID * (1 + .12 * pullK), seat = held ? 15 : 0, half = held ? 17 : 13; // han kommer lite närmare oss när bandet dras
+  const col = BANDS[bandNr()], z = KID * (1 + .12 * pullK), seat = held ? 9 : 0, half = held ? 13 : 12; // han kommer lite närmare oss när bandet dras
   E(0, 9, 30, 7, '#23233f33'); fork();
   if (held) {
     c.globalAlpha = .22; E(bx, 14, 24, 6, INK); c.globalAlpha = 1;

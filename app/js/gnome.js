@@ -1,5 +1,5 @@
 // Tomten: hämtar nissen efter varje skott och laddar slangbellan. Sedan strosar han hem
-const HOME = -5.9, RUN = 14, STROLL = 4, FEET = -.35, CARRY = 4.15;
+const HOME = -5.9, RUN = 14, STROLL = 4, FEET = -.35, CARRY = 3.85;
 const G = { x: HOME, job: 'home', w: 0, dir: 0, t: 0 };
 
 // Går mot x och säger till när han är framme
@@ -15,7 +15,7 @@ function stepGnome(dt) {
   const job = (j, dir = G.dir) => { G.job = j; G.t = 0; G.dir = dir };
   if (mode == 'land') {
     if (G.job == 'home' || G.job == 'back') { job('fetch'); G.run = Math.max(RUN, Math.abs(P.x - G.x) / .6) }
-    if (G.job == 'fetch') { if (gnomeTo(P.x + (P.stuck ? 1.7 : 0), G.run, dt)) { P.stuck ? job('tug') : job('lift'); SOUND.pick() } }
+    if (G.job == 'fetch') { if (gnomeTo(P.x + (P.stuck ? 1.35 : 0), G.run, dt)) { P.stuck ? job('tug') : job('lift'); SOUND.pick() } }
     else if (G.job == 'tug') { if (G.t >= DIVE.tug) { unstick(); job('lift') } }
     else if (G.job == 'lift') { P.x = lerp(P.x, G.x, .35); P.y = lerp(BALL, FEET + CARRY, Math.min(1, G.t / .12)); if (G.t >= .12) { job('carry'); G.run = Math.max(RUN, Math.abs(G.x) / .6) } }
     else if (G.job == 'carry') { const there = gnomeTo(0, G.run, dt); P.x = G.x; if (there) job('load') }
