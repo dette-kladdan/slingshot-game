@@ -14,6 +14,12 @@ I ägarens förra prototyp blev man övermäktig: till slut höll man bara inne 
 
 Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
+- **27 dec 2026, tänka om hur spelet spelas (ägaren vill prova):** flygningen ska likna den i förra spelet mer, med mer variation, bättre styrning och mer utmaning. Man ska känna farten men ändå hinna göra saker på vägen. Ägaren sa ja till **en provflygning i fuskmenyn** (version 19). Det vanliga spelet är oförändrat tills ägaren har provat.
+  - **Farten är bränslet.** Skottet ger startfarten, och den sjunker hela tiden. Ringar och uppvindar ger fart, fåglar tar fart. Ett dåligt skott ger lägre startfart, och farten tar slut fortare.
+  - **Två farter, som i förra spelet:** höjden och molnen rusar i den riktiga farten, men det man ska träffa eller väja för kommer emot en i `pace()`. Man ser det minst 1,2 sekunder i förväg.
+  - **Två styrningar att jämföra.** Ägaren vill gärna ha kvar raketen under nissen, och är nyfiken på en **virtuell joystick som man även kan dra för att bromsa**. På joysticken är det neråt som bromsar. Att uppåt gasar med raketen är assistentens förslag. Obs: i förra spelet provades en joystick och valdes bort, så tummen får avgöra igen.
+  - Raketen har fortfarande litet bränsle och blir varm. Ringarna fyller på bränslet. Med tom tank går det att styra, men svagare. Testet kollar att det aldrig lönar sig att bara hålla in.
+  - Grävandet får vänta.
 - **27 dec 2026, tre utblås:** kastrullen har två små öron på sidorna i stället för ett långt skaft. Raketen är **tre större, fasta utblås** (vänster, mitten, höger), och lågan flyttar sig mellan dem beroende på var tummen är. Det ersätter rälsen. Kraften och styrningen är oförändrade.
 - **27 dec 2026, nissens storlek och min:** han var oproportionerlig, för stor och alldeles för glad. Nu är han ungefär en tredjedel mindre, har mindre huvud och ser surmulen ut.
 - **27 dec 2026, kastrullen:** det såg konstigt ut med raketen rakt i röven på nissen. När han har köpt raketen sitter han i en **emaljkastrull**, och raketen är inbyggd: munstycket sitter på en räls runt den runda botten och glider dit tummen är. Styrningen är som förut.
@@ -53,13 +59,13 @@ Det som bestämts efter [nytt-spel.md](nytt-spel.md), nyast överst.
 
 ## Läget
 
-Version 18: skott neråt, raketkastrullen, nytt utseende, nissen, skottet, raketen, mynt, ballonger och tomtens verkstad. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
+Version 19 har provflygningen i fuskmenyn (`CRUISE` i `app/js/cruise.js`). Annars som version 18: skott neråt, raketkastrullen, nytt utseende, nissen, skottet, raketen, mynt, ballonger och tomtens verkstad. Siffrorna för skottet ligger i `SHOT` i `app/js/shot.js` och för flygningen i `FLY` i `app/js/flight.js`. De är första förslag, utom pendeln och det gröna fältet som ägaren har godkänt.
 
 - Uppgraderingarna och priserna ligger i `UPS` och lönen i `PAY` i `app/js/shop.js`. Starkare slangbellor (30, 100 och 300 m) provas i fuskmenyn: tre snabba tryck högst upp till vänster när inställningarna är öppna. De rör inte rekordet, mynten eller köpen. Där finns också 500 gratis mynt och att börja om.
 - Raketen (`ROCKET` i `app/js/rocket.js`) köps i verkstaden. De starka slangbellorna i fuskmenyn har alltid grundraketen.
 - Vanliga skott på 6 m flyger precis som förut.
 
-**Väntar på ägarens tumme:** är raketen som ägaren tänkte sig, är mynten och ballongerna kul, är det lagom många, och är priserna lagom?
+**Väntar på ägarens tumme:** är provflygningen rätt väg, och vilken styrning är bäst? Från tidigare: är raketen som ägaren tänkte sig, är mynten och ballongerna kul, är det lagom många, och är priserna lagom?
 
 **Att bestämma:** fåglar och kanoner, nya saker högre upp, och månen med hammaren. Saker i luften ska inte flyga fram och tillbaka, det var därför skatan inte var rolig.
 

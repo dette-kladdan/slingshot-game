@@ -1,7 +1,7 @@
 // Mätarna på högra sidan: bränslet och värmen. Ritas på skärmen, inte i världen
 function gauges() {
   if (!P.rocket || mode != 'fly') return;
-  const fuel = P.fuel / fuelFor(power), heat = RK.heat, y = H * .2, h = 124;
+  const fuel = P.fuel / (CR.kind ? CRUISE.fuel : fuelFor(power)), heat = RK.heat, y = H * .2, h = 124;
   tube(W - 58, y, h, fuel, ['#ffe07a', '#f0941e'], 0, fuel > 0 && fuel < .25);
   tube(W - 23, y, h, heat, ['#ff4a35', '#ffb13d'], .7, heat > .7);
   // En droppe för bränslet och en låga för värmen

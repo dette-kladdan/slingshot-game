@@ -14,6 +14,7 @@ const purse = () => TRIAL.on ? TRIAL.coins : S.coins;
 
 function fillSky() {
   things.length = caught = loot = skyAge = 0;
+  if (CR.kind) return clearCruise(); // provflygningen lägger ut sin egen bana
   const r = Math.random, put = (kind, x, m) => things.push({ kind, x, y: m + REST, n: things.length, col: BALLOONS[r() * 4 | 0], got: 0 });
   // Längst ner ligger mynten på riktiga skottbanor, så att man kan sikta efter dem. Den ena banan slutar i en ballong
   const s = r() < .5 ? -1 : 1, path = (side, grader, us, balloon) => {
@@ -50,6 +51,16 @@ function touchSky(y0) {
   }
 }
 
+// Ett mynt med origo i mitten. y bestämmer var i vågen det är
+function drawCoin(y) {
+  // Alla gungar i takt, i en våg uppåt. dy är tjockleken som syns när myntet vrider sig
+  const v = calm ? 0 : Math.sin(time * 2.4 - y * .22) * 1.05, q = Math.cos(v), e = Math.sin(v) * 3.4;
+  E(e / 2, 0, 11.5 * q + Math.abs(e) / 2 + 1.8, 13.3, INK); E(e, 0, 11.5 * q, 11.5, '#c47a12'); E(0, 0, 11.5 * q, 11.5, lin(8, -10, -8, 10, '#ffe98a', '#ffc933', '#f0a01e'));
+  E(0, 0, 8.4 * q, 8.4, '#e08f16'); E(-.5 * q, .6, 7.8 * q, 7.8, '#ffc93f');
+  c.scale(q, 1); D('#b86a10', 'M-5 3.4Q-3-2 1.2-5.6Q3.4-6.6 3-4Q2.6-1 5 3.4Q0 5.4-5 3.4Z'); D('#fff3b8', 'M-4.6 2.4Q-2.6-2.8 1.4-6.2Q3-7 2.8-4.8Q2.4-1.8 4.6 2.4Q0 4.2-4.6 2.4Z'); // en liten tomteluva
+  DL('#ffffffcc', 1.6, 'M3-9.6Q7.6-7.8 9-3.6');
+}
+
 function drawSky() {
   const pop = calm ? 1 : Math.min(1, skyAge * 4), lo = cam - 4, hi = cam + H / PX + 4;
   for (const o of things) {
@@ -58,12 +69,7 @@ function drawSky() {
     at(o.x, o.y + (calm ? 0 : Math.sin(t * 1.8) * .1), () => {
       c.scale(pop, pop);
       if (o.kind == 'coin') {
-        // Alla gungar i takt, i en våg uppåt. dy är tjockleken som syns när myntet vrider sig
-        const v = calm ? 0 : Math.sin(time * 2.4 - o.y * .22) * 1.05, q = Math.cos(v), e = Math.sin(v) * 3.4;
-        E(e / 2, 0, 11.5 * q + Math.abs(e) / 2 + 1.8, 13.3, INK); E(e, 0, 11.5 * q, 11.5, '#c47a12'); E(0, 0, 11.5 * q, 11.5, lin(8, -10, -8, 10, '#ffe98a', '#ffc933', '#f0a01e'));
-        E(0, 0, 8.4 * q, 8.4, '#e08f16'); E(-.5 * q, .6, 7.8 * q, 7.8, '#ffc93f');
-        c.scale(q, 1); D('#b86a10', 'M-5 3.4Q-3-2 1.2-5.6Q3.4-6.6 3-4Q2.6-1 5 3.4Q0 5.4-5 3.4Z'); D('#fff3b8', 'M-4.6 2.4Q-2.6-2.8 1.4-6.2Q3-7 2.8-4.8Q2.4-1.8 4.6 2.4Q0 4.2-4.6 2.4Z'); // en liten tomteluva
-        DL('#ffffffcc', 1.6, 'M3-9.6Q7.6-7.8 9-3.6');
+        drawCoin(o.y);
       } else {
         const [col, dark] = o.col, q = Math.sin(t);
         c.rotate(q * .06); DL('#ffffffcc', 1.6, `M0 36Q${-6 - q * 3} 46 0 54T${2 - q * 6} 74`);

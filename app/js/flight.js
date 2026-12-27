@@ -48,6 +48,7 @@ function launch() {
   if (strong) { shake = Math.max(shake, .6 + strong); SOUND.boom(strong) }
   Object.assign(RK, { a: 0, heat: 0, fire: 0, told: false });
   mode = 'fly'; wobble = 1;
+  if (CR.kind) startCruise();
   if (shot.hit) { say('BULLSEYE!', 0, REST + 4.6, '#ffc933'); puff(0, REST, 22, ['#ffc933', '#fff', '#ff7b2e'], 11) }
   else puff(0, REST, 5, ['#fff'], 4);
 }
@@ -71,6 +72,7 @@ function stepFlight(dt) {
     const k = Math.min(1, P.t / SNAP); P.x = shot.fromX * (1 - k); P.y = REST + shot.fromY * (1 - k);
     if (k == 1) shot.dive ? startDive() : launch();
   } else if (mode == 'dive') stepDive(dt);
+  else if (cruising()) stepCruise(dt);
   else if (mode == 'fly') {
     // Luftmotståndet bromsar bara på väg upp. Ner börjar det mjukt och drar sedan på mer och mer. Små delsteg gör höjden exakt
     const y0 = P.y;
@@ -93,7 +95,7 @@ function stepFlight(dt) {
     }
   }
   skyAge += dt;
-  stepRocket(dt);
+  if (!cruising()) stepRocket(dt);
   stepKid(dt);
   stepTurn(dt);
   stepGnome(dt);

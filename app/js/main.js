@@ -11,6 +11,7 @@ function draw() {
   magpie();
   yard();
   drawSky();
+  drawCruise(false);
   drawBest();
   meter();
   aimDots();
@@ -18,11 +19,13 @@ function draw() {
   drawSpeed();
   drawBits();
   flyingKid();
+  drawCruise(true);
   nearClouds();
   drawTexts();
   W = w0; H = h0;
   c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   gauges();
+  drawCruiseHud();
   height();
   shopButton();
 }

@@ -3,9 +3,11 @@ const TRIAL = { on: false, best: 0, coins: 0 }; // provskott med en starkare sla
 let taps = [];
 const corner = e => e.clientX < 130 && e.clientY < 150;
 
-function setPower(m) {
+function setPower(m, fly = '') {
+  CR.kind = fly;
   TRIAL.on = m != SHOT.top; power = m; TRIAL.best = TRIAL.coins = 0; streak = 0; shot = null;
-  for (const b of $('powers').children) b.setAttribute('aria-pressed', +b.dataset.m == m);
+  for (const b of $('powers').children) b.setAttribute('aria-pressed', +b.dataset.m == m && !fly);
+  for (const b of $('flights').children) b.setAttribute('aria-pressed', b.dataset.fly == fly);
   applyGear(); toSling();
   hud();
 }
@@ -17,6 +19,7 @@ $('set').addEventListener('pointerdown', e => {
   if (taps.length >= 3) { taps = []; cheat(true) }
 });
 $('powers').onclick = e => { const m = +e.target.dataset?.m; if (m) { setPower(m); cheat(false) } };
+$('flights').onclick = e => { const f = e.target.closest('[data-fly]')?.dataset.fly; if (f) { setPower(100, f); cheat(false) } };
 $('wipe').onclick = () => {
   if ($('wipe').textContent != 'Tap again to reset') return $('wipe').textContent = 'Tap again to reset';
   Object.assign(S, fresh(), { mute: S.mute }); save(); setPower(SHOT.top); cheat(false);

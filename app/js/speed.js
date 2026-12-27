@@ -10,7 +10,7 @@ function stepCamera(dt) {
   off += (H / PX / zoom * f - off) * Math.min(1, dt * 2.5);
   if (fly || mode == 'land') cam = Math.max(GROUND, P.y - off);
   else { cam += (GROUND - cam) * Math.min(1, dt * 6); if (cam - GROUND < .01) cam = GROUND }
-  const side = mode == 'ready' || mode == 'snap' ? 0 : P.x - clamp(P.x, -6, 6);
+  const side = cruising() || mode == 'ready' || mode == 'snap' ? 0 : P.x - clamp(P.x, -6, 6);
   camX += (side - camX) * Math.min(1, dt * 7); if (Math.abs(camX) < .01) camX = 0;
   SOUND.wind(fly ? P.strong * clamp(Math.abs(v) / 90, 0, 1) : 0);
 }

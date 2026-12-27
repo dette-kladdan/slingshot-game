@@ -27,6 +27,11 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 #hud{position:fixed;top:calc(12px + var(--st));left:14px;pointer-events:none;color:#fff;text-shadow:0 2px 0 #23233f,0 0 6px #23233f99}
 #height{display:block;font:400 clamp(28px,8.4vw,40px)/40px "Lilita One",sans-serif;white-space:nowrap}
 #best{display:block;font-size:16px;line-height:20px}
+#speed{width:132px;margin-top:6px}
+#speed-n{display:block;font:400 18px/22px "Lilita One",sans-serif}
+#speed i{display:block;height:14px;border-radius:7px;background:var(--ink);padding:3px}
+#speed u{display:block;height:8px;border-radius:4px;background:#96eb78}
+#speed.low u{background:#ff7a6b}
 #coins{position:fixed;top:calc(12px + var(--st));right:66px;height:44px;padding:0 15px 0 12px;border-radius:22px;background:var(--ink);color:#fff;font:400 20px/44px "Lilita One",sans-serif;pointer-events:none}
 #info{position:fixed;inset:auto 0 0;padding:0 16px calc(22px + var(--sb));pointer-events:none;color:#fff;text-align:center;display:grid;gap:8px;justify-items:center}
 #hint{margin:0;font-size:17px;line-height:1.3;text-shadow:0 2px 0 #23233f99}
@@ -39,10 +44,10 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 
 
 #cheat p{margin:0;text-align:center;font-weight:700}
-#powers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#powers button{height:62px;border-radius:16px;background:#dff1f3;box-shadow:0 3px 0 #b3d6da;font-size:22px;line-height:1.1}
-#powers small{display:block;font:700 13px Nunito,sans-serif;pointer-events:none}
-#powers [aria-pressed=true]{background:var(--sun);box-shadow:0 3px 0 #d18a10}
+#powers,#flights{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#powers button,#flights button{height:62px;border-radius:16px;background:#dff1f3;box-shadow:0 3px 0 #b3d6da;font-size:22px;line-height:1.1}
+#powers small,#flights small{display:block;font:700 13px Nunito,sans-serif;pointer-events:none}
+#powers [aria-pressed=true],#flights [aria-pressed=true]{background:var(--sun);box-shadow:0 3px 0 #d18a10}
 #wipe,#rich{border-radius:16px;background:#e6e3d8;box-shadow:0 3px 0 #c4c0b1;margin-top:4px}
 
 #pay{background:var(--ink);border-radius:16px;padding:4px 14px;font:400 17px/1.4 "Lilita One",sans-serif;color:var(--sun);white-space:pre}

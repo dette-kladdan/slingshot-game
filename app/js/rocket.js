@@ -13,7 +13,7 @@ const ROCKET = {
 let held = null; // tummen som ligger på skärmen: { id, x }
 const RK = { a: 0, heat: 0, fire: 0, told: false }; // vinkel från rakt ner (plus är höger), värme och hur mycket det sprutar
 
-const canFire = () => mode == 'fly' && !P.bounced && P.fuel > 0;
+const canFire = () => mode == 'fly' && !P.bounced && (CR.kind ? !CR.falling : P.fuel > 0);
 const fuelFor = m => GEAR.fuel * riseTime(m) / riseTime(100);
 function rocketOn(x, id = 0) { if (canFire()) { held = { id, x }; buzz(10) } }
 const ballX = () => innerWidth / 2 + (P.x - camX) * PX * scale * zoom;

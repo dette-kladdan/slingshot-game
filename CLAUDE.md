@@ -40,6 +40,7 @@ Mobilspel för webben där slangbellan är spelet: dra, sikta, släpp, och kom l
 | `app/js/shot.js` | Reglerna för skottet (`SHOT`, `judge()`) och fingret |
 | `app/js/speed.js` | Fartkänslan: kameran, zoomen, fartstrecken och höjdstrecken |
 | `app/js/rocket.js` | Raketen under nissen (`ROCKET`): gasen, bränslet, värmen och kastrullen han sitter i (`PAN`) |
+| `app/js/cruise.js` | Provflygningen i fuskmenyn (`CRUISE`): farten är bränslet, ringar, fåglar och uppvindar, med raketstyrning eller joystick |
 | `app/js/flight.js` | Flygningen, landningen, sviten och rekordet |
 | `app/js/kid.js` | Nissen som skjuts upp: utseendet, lutningen och volten |
 | `app/js/sky.js` | Mynten och ballongerna (`AIR`) |

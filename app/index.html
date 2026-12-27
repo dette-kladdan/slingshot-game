@@ -12,10 +12,10 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" crossorigin>
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head><body>
 <canvas id="c" aria-label="A Swedish backyard with a slingshot"></canvas>
-<div id="hud"><b id="height">0.0 m</b><span id="best"></span></div><div id="coins" class="coin" hidden></div>
+<div id="hud"><b id="height">0.0 m</b><span id="best"></span><div id="speed" hidden><span id="speed-n"></span><i><u id="speed-k"></u></i></div></div><div id="coins" class="coin" hidden></div>
 <div id="info"><div id="streak" hidden></div><p id="hint">Drag down anywhere, then let go<br>when the arrow is in the middle</p>
 <div id="pay" hidden></div>
 <dl id="result" hidden><div><dt>Pull</dt><dd id="r-pull"></dd></div><div><dt>Aim</dt><dd id="r-aim"></dd></div><div><dt>Timing</dt><dd id="r-timing"></dd></div></dl></div>
@@ -40,30 +40,32 @@
 <h2>Try a slingshot</h2>
 <p>How high a perfect shot goes. Your real record and coins are safe. The stronger ones have rockets.</p>
 <div id="powers"><button data-m="6" aria-pressed="true">Yours<small>With your upgrades</small></button><button data-m="30" aria-pressed="false">30 m</button><button data-m="100" aria-pressed="false">100 m</button><button data-m="300" aria-pressed="false">300 m</button></div>
+<div id="flights"><button data-fly="rocket" aria-pressed="false">New flight<small>Rocket below him</small></button><button data-fly="stick" aria-pressed="false">New flight<small>Joystick</small></button></div>
 <button id="rich">Get 500 coins</button>
 <button id="wipe">Reset everything</button>
 <button id="cheat-ok">Close</button>
 </div></div>
 <!-- Numret höjs av tools/version.js. Versionskollen läser den här raden på nätet, så den måste ligga i index.html -->
-<script>const VERSION=18,BUILT='27 Dec 2026, 01:47';</script>
-<script src="js/draw.js?v=18"></script>
-<script src="js/save.js?v=18"></script>
-<script src="js/sound.js?v=18"></script>
-<script src="js/shot.js?v=18"></script>
-<script src="js/speed.js?v=18"></script>
-<script src="js/rocket.js?v=18"></script>
-<script src="js/flight.js?v=18"></script>
-<script src="js/gnome.js?v=18"></script>
-<script src="js/kid.js?v=18"></script>
-<script src="js/sky.js?v=18"></script>
-<script src="js/shop.js?v=18"></script>
-<script src="js/gauge.js?v=18"></script>
-<script src="js/dive.js?v=18"></script>
-<script src="js/meter.js?v=18"></script>
-<script src="js/hud.js?v=18"></script>
-<script src="js/world.js?v=18"></script>
-<script src="js/yard.js?v=18"></script>
-<script src="js/settings.js?v=18"></script>
-<script src="js/cheat.js?v=18"></script>
-<script src="js/main.js?v=18"></script>
+<script>const VERSION=19,BUILT='27 Dec 2026, 02:09';</script>
+<script src="js/draw.js?v=19"></script>
+<script src="js/save.js?v=19"></script>
+<script src="js/sound.js?v=19"></script>
+<script src="js/shot.js?v=19"></script>
+<script src="js/speed.js?v=19"></script>
+<script src="js/rocket.js?v=19"></script>
+<script src="js/cruise.js?v=19"></script>
+<script src="js/flight.js?v=19"></script>
+<script src="js/gnome.js?v=19"></script>
+<script src="js/kid.js?v=19"></script>
+<script src="js/sky.js?v=19"></script>
+<script src="js/shop.js?v=19"></script>
+<script src="js/gauge.js?v=19"></script>
+<script src="js/dive.js?v=19"></script>
+<script src="js/meter.js?v=19"></script>
+<script src="js/hud.js?v=19"></script>
+<script src="js/world.js?v=19"></script>
+<script src="js/yard.js?v=19"></script>
+<script src="js/settings.js?v=19"></script>
+<script src="js/cheat.js?v=19"></script>
+<script src="js/main.js?v=19"></script>
 </body></html>

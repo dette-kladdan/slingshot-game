@@ -8,11 +8,11 @@ function height() {
   if (t != shown) $('height').textContent = shown = t;
 }
 function hud() {
-  $('best').textContent = (TRIAL.on ? `Test ${power} m  ` : '') + (best() > 0 ? 'Best ' + metres(best()) : '');
+  $('best').textContent = (CR.kind ? 'Test flight  ' : TRIAL.on ? `Test ${power} m  ` : '') + (best() > 0 ? 'Best ' + metres(best()) : '');
   $('coins').hidden = !purse(); $('coins').textContent = purse();
   $('streak').hidden = streak < 1;
   $('streak').textContent = streak < 2 ? 'Perfect shot!' : `${streak} perfect in a row  +${Math.round((streak - 1) * SHOT.streak * 100)}%`;
-  $('hint').hidden = !!shot; $('hint').innerHTML = GEAR.rocket ? 'In the air: hold below him to fire the rocket.<br>He goes the other way. Too long and it overheats' : 'Drag down anywhere, then let go<br>when the arrow is in the middle'; $('result').hidden = !shot;
+  $('hint').hidden = !!shot; $('hint').innerHTML = CR.kind == 'stick' ? 'In the air: drag to steer. Down brakes, up fires the rocket.<br>Fly through the rings to keep your speed' : CR.kind ? 'In the air: hold below him, he goes the other way.<br>Fly through the rings to keep your speed' : GEAR.rocket ? 'In the air: hold below him to fire the rocket.<br>He goes the other way. Too long and it overheats' : 'Drag down anywhere, then let go<br>when the arrow is in the middle'; $('result').hidden = !shot;
   const paid = shot && (mode == 'land' || mode == 'ready') && pay.height + pay.coins > 0; $('pay').hidden = !paid; if (paid) $('pay').textContent = `Height +${pay.height}` + (pay.coins ? `   Coins +${pay.coins}` : '');
   if (shot) for (const k of ['pull', 'aim', 'timing']) { const e = $('r-' + k); e.textContent = pct(shot[k]); e.className = shot[k] >= .945 ? 'good' : shot[k] < .6 ? 'bad' : '' }
 }
